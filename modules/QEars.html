@@ -4,9 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>QEats</title>
+
+        <!--link css into the main file-->
+        <link rel="stylesheet" href="../css/style.css">
+
     </head>
-    <body style="background-color:#121212;">
-        <header class="shadow-md" style="background-color: #151515; padding: 40px 0;">
+    <body>
+        <header class="shadow-md" style="padding: 40px 0;">
             <div class="container">
                 <div class="content" style="text-align: center;">
                     <h1 style="color: #00DAC6; font-size: 2.5em;">Welcome to QEats</h1>
@@ -14,11 +18,19 @@
                 </div>
             </div>
         </header>
-        <header class="shadow-md" style="background-color: #121212; padding: 165px 0;">
+        <header class="shadow-md" style=" padding: 171px 0;">
             <div class="container">
                 <div class="content" style="text-align: center;bottom: 100px; position: relative;">
                     <img src="logo.jpeg" alt="QEats Logo" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 20px;"><br><br>
                     <label for="phonenumber" style="color: #00DAC6; font-size: 2em;">Phone Number</label><br><br>
+                    <select class="phone-code" style="padding: 10px 70px; margin-bottom: 20px;">
+                        <option value="+1">+1 (USA)</option>
+                        <option value="+44">+44 (UK)</option>
+                        <option value="+91">+91 (India)</option>
+                        <option value="+61">+61 (Australia)</option>
+                        <option value="+81">+81 (Japan)</option>
+
+                    </select>
                     <input type="tel" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Enter your phone number" style="padding: 10px 70px">
                     <br><br>
                     <button style="background-color: #00DAC6; color: #121212; padding: 10px 30px; border: none; cursor: pointer; border-radius: 5px;">Get OTP</button>
