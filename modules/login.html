@@ -1,37 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-US">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>QEats</title>
-
-        <!--link css into the main file-->
-        <link rel="stylesheet" href="../css/style.css">
-
-    </head>
-    <body>
-        <header class="shadow-md" style="padding: 40px 0;">
-            <div class="container">
-                <div class="content" style="text-align: center;">
-                    <h1 style="color: #00DAC6; font-size: 2.5em;">Welcome to QEats</h1>
-                    <p style="color: #00DAC6; font-size: 1.3em;">Please enter your phone number to continue</p>
-                </div>
-            </div>
-        </header>
-        <header class="shadow-md" style=" padding: 171px 0;">
-            <div class="container">
-                <div class="content" style="text-align: center;bottom: 100px; position: relative;">
-                    <img src="logo.jpeg" alt="QEats Logo" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 20px;"><br><br>
-                    <label for="phonenumber" style="color: #00DAC6; font-size: 2em;">Phone Number</label><br><br>
-                    <select class="phone-code" style="padding: 10px 50px; margin-bottom: 20px;" id="container">
-                    </select>
-                    <script src="../js/countrycode.js"></script>
-                    <input type="tel" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Enter your phone number" style="padding: 10px 70px">
-                    <br><br>
-                    <button style="background-color: #00DAC6; color: #121212; padding: 10px 30px; border: none; cursor: pointer; border-radius: 5px;">Get OTP</button>
-                </div>
-            </div>
-        </header>
-    </body>
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QEats</title>
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="welcome">
+      <div class="container">
+        <div class="content" style="text-align: center">
+          <h1 class="welcome-title">Welcome to QEats</h1>
+          <p class="welcome-subtitle">Please enter your phone number to continue</p>
+        </div>
+      </div>
+    </header>
+    <header class="loginDetails">
+      <div class="container">
+        <div class="content">
+          <img class="logo" src="logo.png" alt="QEats Logo"><br></div>
+          <label class= "phonenumber" for="phonenumber">Phone Number</label><br></d>
+          <select class="phone-code" id="container"></select>
+          <script src="../js/countrycode.js"></script>
+          <input class="phone-number" 
+            type="tel" 
+            inputmode="numeric"
+            pattern="[0-9]*" 
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            placeholder="Enter your phone number"><br></br>
+          <button class="get-otp">Get OTP</button>
+        </div>
+      </div>
+    </header>
+  </body>
 </html>
