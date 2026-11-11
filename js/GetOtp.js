@@ -38,3 +38,38 @@ otpInputs.forEach((input, index) => {
     }
   });
 });
+
+otpInputs.forEach((input, index) => {
+  // 1. 输入数字后，自动跳到下一个格子
+  input.addEventListener('input', (e) => {
+    if (e.target.value && index < otpInputs.length - 1) {
+      otpInputs[index + 1].focus();
+    }
+  });
+
+  // 2. 按退格键 (Backspace) 删除时，自动倒退回上一个格子
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+      otpInputs[index - 1].focus();
+    }
+  });
+
+  // 3. 增强体验：支持用户直接复制粘贴 4 位验证码（自动填满所有格子）
+  input.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
+    
+    // 如果粘贴的是纯数字
+    if (/^\d+$/.test(pasteData)) {
+      const digits = pasteData.split('');
+      otpInputs.forEach((inp, i) => {
+        if (digits[i]) {
+          inp.value = digits[i];
+        }
+      });
+      // 粘贴后自动聚焦到最后一个格子
+      const lastIndex = Math.min(digits.length - 1, otpInputs.length - 1);
+      if (lastIndex >= 0) otpInputs[lastIndex].focus();
+    }
+  });
+});
