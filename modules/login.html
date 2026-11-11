@@ -2,10 +2,11 @@
 <html lang="en-US">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QEats</title>
     <!--link css into the main file-->
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/phone_style.css" media="(max-width: 768px)" />
   </head>
   <body>
     <header class="welcome">
@@ -16,22 +17,41 @@
         </div>
       </div>
     </header>
-    <header class="loginDetails">
+    <main class="loginDetails">
       <div class="container">
         <div class="content">
-          <img class="logo" src="logo.png" alt="QEats Logo"><br></div>
-          <label class= "phonenumber" for="phonenumber">Phone Number</label><br></d>
+            <img class="logo" src="logo.png" alt="QEats Logo"><br></br>
+          <label class= "phonenumber" for="phonenumber">Phone Number</label><br></br>
           <select class="phone-code" id="container"></select>
-          <script src="../js/countrycode.js"></script>
           <input class="phone-number" 
             type="tel" 
             inputmode="numeric"
             pattern="[0-9]*" 
             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-            placeholder="Enter your phone number"><br></br>
-          <button class="get-otp">Get OTP</button>
+            placeholder="Enter your phone number"><br></br> 
+
+            <button class="get-otp" id="getOtp">Get OTP</button>
         </div>
       </div>
-    </header>
+    </main>
+    <div class="OTPverification" id="otpModal">
+        <div class="OTPcard">
+            <button type="button" class="close-btn" id="closeModal">&times;</button>
+            <h3>Enter OTP</h3>
+            <p class="otp-desc">Verification code has been sent to your phone</p>
+    
+            <div class="otp-box-group">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+            </div>
+            <button class="verify-btn">Verify</button>
+        </div>
+    </div>
+
+    <!--link scripts into the main file-->
+    <script src="../js/countrycode.js"></script>
+    <script src="../js/GetOtp.js"></script>
   </body>
 </html>

@@ -1,0 +1,202 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    background-image: radial-gradient(circle at 50% 0%, rgba(68, 222, 199, 0.15) 0%, transparent 60%);
+    min-height: 100vh;
+}
+
+.welcome {
+    text-align: center; 
+    position: relative;
+    padding-top: 30px;
+    height: auto;
+}
+
+.welcome-title {
+    color: #00dac6; 
+    font-size: 1.8em;
+    margin: 0 0 6px 0;
+}
+
+.welcome-subtitle {
+    color: #00dac6;
+    font-size: 0.95em;
+    margin: 0;
+}
+
+.loginDetails {
+    text-align: center; 
+    position: relative;
+    height: auto;
+    padding-bottom: 30px;
+}
+
+.content {
+    text-align: center; 
+    position: relative;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-top: 25px;
+}
+
+.phonenumber {
+    padding: 15px 0 5px 0;
+    color: #00dac6; 
+    font-size: 1.4em;
+}
+
+.phone-code,
+.phone-number {
+    width: 85%;
+    max-width: 320px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    font-size: 0.95em;
+    margin: 10px auto;
+    display: block;
+}
+
+.get-otp {
+    background-color: #00dac6;
+    color: #121212;
+    border: none;
+    width: 85%;
+    max-width: 320px;
+    padding: 12px 0;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 20px auto 0;
+    display: block;
+    transition: background-color 0.5s, opacity 0.5s;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
+}
+
+.get-otp:hover {
+    background-color: #00bfa5;
+    opacity: 0.9;
+}
+
+.get-otp:active {
+    background-color: #009e8f;
+    opacity: 0.6;
+}
+
+.OTPverification {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px); /* ios safari compatibility */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.OTPverification.active {
+  display: flex !important;
+}
+
+.OTPcard {
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  width: 100%;
+  max-width: 320px;
+  padding: 24px 18px;
+  border-radius: 14px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  box-sizing: border-box;
+  animation: modalPop 0.2s ease-out;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #aaaaaa;
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 6px 10px;
+  cursor: pointer;
+  outline: none;
+}
+
+.close-btn:active {
+  color: #ffffff;
+}
+
+.OTPcard h3 {
+  color: #00dac6;
+  margin: 4px 0 6px 0;
+  font-size: 1.3rem;
+}
+
+.otp-desc {
+  color: #aaaaaa;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.otp-box-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.otp-input {
+  width: 46px;
+  height: 50px;
+  background-color: #121212;
+  border: 1.5px solid #00dac6;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.otp-input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 218, 198, 0.6);
+}
+
+.verify-btn {
+  width: 100%;
+  padding: 13px 0;
+  background-color: #00dac6;
+  color: #121212;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.verify-btn:active {
+  background-color: #00bfa5;
+}
