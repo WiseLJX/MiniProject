@@ -107,10 +107,10 @@ body {
 }
 
 .OTPcard {
-    background-color: #1e1e1e;
+  background-color: #1e1e1e;
   border: 1px solid #333;
   width: 85%;
-  max-width: 320px;
+  max-width: 370px;
   padding: 25px 20px;
   border-radius: 12px;
   text-align: center;

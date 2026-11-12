@@ -112,7 +112,7 @@ body {
   background-color: #1e1e1e;
   border: 1px solid #333333;
   width: 100%;
-  max-width: 320px;
+  max-width: 370px;
   padding: 24px 18px;
   border-radius: 14px;
   text-align: center;
@@ -160,7 +160,7 @@ body {
 .otp-box-group {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 7px;
   margin-bottom: 20px;
 }
 
