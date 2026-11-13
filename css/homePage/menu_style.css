@@ -1,0 +1,64 @@
+.menu-selection {
+  max-width: 1900px;
+  margin: 0 auto;
+  padding: 0px 30px;
+  
+}
+
+.food-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  width: 405px;
+  height: 250px;
+  gap: 25px;
+  border: 2px solid #E2E8F0;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.food-card {
+  background-color: #FFFFFF;
+}
+
+.food-img {
+  display: flex;
+  width:385px;
+  height:140px;
+  background-color: #E2E8F0;
+  justify-content:center;
+  margin-top:10px;
+  margin-left: 10px;
+}
+
+.food-name {
+  margin-left: 10px;
+  margin-top:0px;
+  font-size: 2.0em;
+  color: #1a202c;
+}
+
+.price {
+  margin-left: 10px;
+  margin-top: -25px;
+  font-size: 1em;
+  color: #2f855a;
+}
+
+.add-to-cart {
+  margin-left: 10px;
+  margin-top: -20px;
+  font-size: 1.2em;
+  width: 385px;
+  height: 40px;
+  background-color: #0F172A;
+  border:none;
+  color:#FFFFFF;
+  transition: background-color 0.3s;
+  border-radius: 5px;
+}
+
+.add-to-cart:hover {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}

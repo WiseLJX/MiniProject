@@ -1,0 +1,95 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background-color: #0F172A;
+    padding: 10px 0;
+    align-items: center; /*center the items vertically*/
+    height: 60px; /* Set a fixed height for the navbar */
+}
+
+.brand-title {
+    color: #FBBF24;
+    font-size: 1.5em;
+    margin-left: 15px;
+    font-weight: bold;
+    text-decoration: none; /* Remove the underline from the link */
+}
+
+.navbar-links {
+    display: flex;
+    gap: 20px; /* Space between the links */
+    margin-right: 15px;
+    align-items: center; /* Center the links vertically */
+}
+
+.nav-link {
+    color:#E2E8F0;
+    text-decoration: none; /* Remove the underline from the link */
+    font-size: 1em;
+    font-weight: bold;
+    transition: color 0.3s; /* Smooth transition for hover effect */
+
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #FFD424; /* Change color on hover */
+    font-weight: bold;
+}
+
+.cart-btn {
+    background-color: #FBBF24;
+    color: #0F172A;
+    text-decoration: none;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.cart-btn:hover {
+    background-color: #F59E0B;
+}
+
+.container {
+    background-color: #CE6C07;
+    height: 190px;
+    align-items: center;
+    text-align: center;
+}
+
+.title {
+    color: #E2E8F0;
+    margin-top: 0px;
+    padding: 40px;
+    font-weight: both;
+}
+
+.prg {
+    color: #E2E8F0;
+    margin-top: -60px;
+    font-size: 1.05em;
+}
+
+.explore {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.explore:hover{
+    background-color: #FBBF24;
+}
+

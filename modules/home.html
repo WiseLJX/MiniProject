@@ -6,17 +6,57 @@
     <title>QEats</title>
     <link rel="icon" href="../modules/logo.png" type="modules/png">
     <!--link css into the main file-->
-    <link rel="stylesheet" href="../css/homePage/style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/homePage/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/homePage/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/homePage/menu_style.css">
   </head>
     <body>
-      <div>
-        <header class="welcome">
-          <div class="container">
-            <div class="content" style="text-align: center">
-              <h1 class="welcome-title">Welcome to QEats</h1>
-              <p class="welcome-subtitle">Your favorite food delivery service</p>
+      <header class="navbar">
+        <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link active">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn">
+            Cart (<span id="cart-count">-</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/profile.html" class="nav-link">Profile</a>
+        </nav>
+      </header>
+      <header class="container">
+        <h1 class="title">Delicious Meals, Delivered Instantly</h1>
+        <p class="prg">Browse campus cafe menus, order ahead without queues, and track meals live.</p>
+        <button class="explore">Explore Menu Now</button>
+      </header>
+      <section class="menu-selection">
+        <div class="food-grid">
+          <div class="food-card">
+            <div class="food-img">
+              <span> unknown </span>
             </div>
+            <h1 class="food-name"> unknown </h1>
+            <p class="price"> unknown </p>
+            <button type="button "class="add-to-cart" id="to-cart">
+              Add to Cart
+            </button>
           </div>
-      </div>
+        </div>
+        <div class="food-grid">
+          <div class="food-card">
+            <div class="food-img">
+              <span> unknown </span>
+            </div>
+            <h1 class="food-name"> unknown </h1>
+            <p class="price"> unknown </p>
+            <button type="button "class="add-to-cart" id="to-cart">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </section>
     </body>
 </html>
