@@ -6,8 +6,25 @@
     <title>QEats</title>
     <link rel="icon" href="../modules/logo.png" type="modules/png">
     <!--link css into the main file-->
-    <link rel="stylesheet" href="../css/homePage/style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
   </head>
     <body>
+      <header class="navbar">
+        <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link active">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn">
+            Cart (<span id="cart-count">-</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/profile.html" class="nav-link">Profile</a>
+        </nav>
+      </header>
     </body>
 </html>
