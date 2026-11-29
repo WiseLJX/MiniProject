@@ -27,18 +27,33 @@ async function loadMenu() {
 
 // 3. 把数据变成 HTML 卡片并放进网页
 function renderCards(items) {
-  foodGrid.innerHTML = items.map(item => `
-    <div class="food-card">
-      <div class="food-img">
-        <img src="${item.imageURL}" alt="${item.itemName}">
+  foodGrid.innerHTML = items.map(item => {
+    // 统一转成小写并去掉首尾空格来判断，防止大小写拼写差异（比如 'available' 或 'Available'）
+    const statusText = (item.stockStatus || '').trim();
+    const isAvail = statusText.toLowerCase() === 'available';
+
+    return `
+      <div class="food-card">
+        <div class="food-img">
+          <img src="${item.imageURL}" alt="${item.itemName}">
+        </div>
+        <h2 class="food-name">${item.itemName}</h2>
+        
+        <div class="price-row">
+          <p class="price ${isAvail ? '' : 'sold-out'}">
+            RM ${Number(item.unitPrice).toFixed(2)}
+          </p>
+          <span class="status-badge ${isAvail ? 'available' : 'out-of-stock'}">
+            ${isAvail ? 'Available' : 'Out of Stock'}
+          </span>
+        </div>
+
+        <button type="button" class="add-to-cart" data-id="${item.itemID}" ${isAvail ? '' : 'disabled'}>
+          ${isAvail ? 'Add to Cart' : 'Unavailable'}
+        </button>
       </div>
-      <h2 class="food-name">${item.itemName}</h2>
-      <p class="price">RM ${Number(item.unitPrice).toFixed(2)} • ⭐ ${item.averageRating}</p>
-      <button type="button" class="add-to-cart" data-id="${item.itemID}">
-        Add to Cart
-      </button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // 4. 分类按钮 + 搜索框联动过滤

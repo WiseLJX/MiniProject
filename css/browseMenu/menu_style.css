@@ -88,13 +88,42 @@
   margin-top:0px;
   font-size: 1.8em;
   color: #1a202c;
+  margin-bottom: -10px
+}
+
+.price-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 10px;
+  margin-bottom: 10px;
 }
 
 .price {
-  margin-left: 10px;
-  margin-top: -25px;
-  font-size: 1em;
+  font-size: 1.05em;
   color: #2f855a;
+  font-weight: bold;
+}
+
+.price.sold-out {
+  color: #94A3B8;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.status-badge.available {
+  background-color: #DCFCE7;
+  color: #166534;
+}
+
+.status-badge.out-of-stock {
+  background-color: #FEE2E2;
+  color: #991B1B;
 }
 
 .add-to-cart {
@@ -102,14 +131,21 @@
   font-size: 1.2em;
   width: 100%;
   height: 40px;
-  background-color: #0F172A;
+  background-color: #1D4ED8;
   border:none;
   color:#FFFFFF;
   transition: background-color 0.3s;
   border-radius: 5px;
 }
 
-.add-to-cart:hover {
+.add-to-cart:hover:not(:disabled) {
   background-color: #FFFFFF;
   color: #0F172A;
+}
+
+.food-card .add-to-cart:disabled,
+button.add-to-cart:disabled {
+  background-color: #CBD5E1;
+  color: #475569;
+  cursor: not-allowed;
 }
