@@ -4,15 +4,15 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const foodGrid = document.getElementById('food-grid');
 
-// 2. 读取 MENU_ITEMS 表并渲染到页面上
+//  read MENU_ITEMS and show menu
 async function showMenu() {
   const { data, error } = await supabaseClient
     .from('MENU_ITEMS')
     .select('*');
 
   if (error) {
-    console.error('读取数据失败:', error);
-    foodGrid.innerHTML = '<p>加载菜单失败，请检查控制台报错。</p>';
+    console.error('Failed to read data:', error);
+    foodGrid.innerHTML = '<p>Failed to load the menu, please check the console for error messages.</p>';
     return;
   }
 
@@ -30,5 +30,5 @@ async function showMenu() {
   `).join('');
 }
 
-// 页面加载时执行
+// when open page load show menu
 showMenu();

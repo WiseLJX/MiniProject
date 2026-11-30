@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/reg_log/register/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/reg_log/register/phone_style.css" media="(max-width: 768px)" />
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn">
+            Cart (<span id="cart-count">-</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/profile.html" class="nav-link active">Profile</a>
+        </nav>
+    </header>
+    <main class="regDetails">
+      <div class="reg-card">
+        <label class= "title">Create Your Q-EATS Account</label><br></br>
+        <h2 class="fullname">Full Name*</h2><br></br> 
+        <input class="name" 
+              type="text"
+              id="name"
+              inputmode="latin-name"
+              pattern="[A-Za-z ]+"
+              placeholder="Enter your full name"><br></br> 
+        <input class="phone-number" 
+          type="tel" 
+          id = "phoneInput"
+          inputmode="numeric"
+          pattern="[0-9]*" 
+          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+          placeholder="Enter your phone number"><br></br> 
+
+          <button class="get-otp" id="getOtp">Get OTP</buttonclass=>
+      </div>
+    </main>
+
+    <!--link scripts into the main file-->
+    <script src="../js/login/countrycode.js"></script>
+    <script src="../js/login/GetOtp.js"></script>
+  </body>
+</html>

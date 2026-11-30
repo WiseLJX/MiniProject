@@ -1,0 +1,38 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+}
+
+.regDetails {
+    display: flex;
+    justify-content: center; 
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+
+.reg-card{
+  width: 500px;
+  height: 500px;
+  background-color: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  padding-top: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column; 
+}
+
+.title {
+  margin: 0 auto 20px auto;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5em;
+  color: #000000;
+}
+
+.fullname{
+  margin-left: 20px;
+
+}
+

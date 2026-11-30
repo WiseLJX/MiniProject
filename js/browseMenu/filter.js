@@ -1,4 +1,4 @@
-// 1. 填入你的 Supabase 信息
+// supabase's url and key
 const SUPABASE_URL = 'https://oxjzyyknyqtlmjneyvcz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Ps9RLEusmLlAxdojEMtRVw_orYykr78';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -7,29 +7,27 @@ const foodGrid = document.getElementById('food-grid');
 const filterButtons = document.querySelectorAll('.category-btn');
 const searchInput = document.getElementById('dishesInput');
 
-let allMenuItems = []; // 存放从数据库拉取的所有菜品
+let allMenuItems = []; // store whole data from the supabase
 let currentCategory = 'all';
 
-// 2. 从 Supabase 读取 MENU_ITEMS 表的数据
+// from Supabase read MENU_ITEMS table's data
 async function loadMenu() {
   const { data, error } = await supabaseClient
     .from('MENU_ITEMS')
     .select('*');
 
   if (error) {
-    console.error('读取失败:', error);
+    console.error('Read failed:', error);
     return;
   }
 
   allMenuItems = data;
-  renderCards(allMenuItems); // 拿到数据后立刻画到网页上
+  renderCards(allMenuItems);
 }
 
-// 3. 把数据变成 HTML 卡片并放进网页
+// Convert data into HTML cards and insert them into the webpage
 function renderCards(items) {
   foodGrid.innerHTML = items.map(item => {
-    // 统一转成小写并去掉首尾空格来判断，防止大小写拼写差异（比如 'available' 或 'Available'）
-    const statusText = (item.stockStatus || '').trim();
     const isAvail = statusText.toLowerCase() === 'available';
 
     return `
@@ -56,7 +54,7 @@ function renderCards(items) {
   }).join('');
 }
 
-// 4. 分类按钮 + 搜索框联动过滤
+// Filtering via category buttons + search box integration
 function filterMenu() {
   const searchText = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
@@ -79,7 +77,7 @@ function filterMenu() {
   renderCards(filtered);
 }
 
-// 绑定按钮点击事件
+// Bind button click event
 filterButtons.forEach(button => {
   button.addEventListener('click', () => {
     filterButtons.forEach(btn => btn.classList.remove('active'));
@@ -89,10 +87,10 @@ filterButtons.forEach(button => {
   });
 });
 
-// 绑定搜索框输入事件
+// Bind search box input events
 if (searchInput) {
   searchInput.addEventListener('input', filterMenu);
 }
 
-// 页面打开时自动加载菜单
+// when page open auto load the menu
 loadMenu();
