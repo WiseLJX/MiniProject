@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/reg_log/login/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/reg_log/login/phone_style.css" media="(max-width: 768px)" />
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn">
+            Cart (<span id="cart-count">-</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/login.html" class="nav-link active">Profile</a>
+        </nav>
+    </header>
+    <main class="logDetail">
+      <div class="logCard">
+        <h2 class="title">Q-EATS Secure Login Portal</h2>
+        <h2 class="email">Email Address</h2>
+        <input class="input-email" type="email" id="email" name="email" placeholder="Enter your email address" required>
+        <h2 class="password">Password</h2>
+        <input class="input-password" type="password" id="password" name="password" placeholder="Enter your password" required>
+        <br />
+        <input class="input-checkbox" type="checkbox" id="rememberMe" name="rememberMe" value="yes" checked>
+        <h for="rememberMe">Remember Me</h>
+        <a href="../modules/forgotPassword.html" class="forgot-password">Forgot Password?</a>
+        <br />
+        <button class="login-button" id="loginBtn">Login to Portal</button>
+        <a href="../modules/register.html" class="reg-link">Don't have an account? Register</a>
+        <br />
+      </div>
+    </main>
+  </body>
+</html>

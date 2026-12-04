@@ -7,32 +7,142 @@ body {
 .regDetails {
     display: flex;
     justify-content: center; 
-    min-height: 100vh;
     padding: 20px;
     box-sizing: border-box;
+    background-color: #FFFFFF;
+}
 
 .reg-card{
   width: 500px;
-  height: 500px;
+  max-width: 90%;
+  height: 540px;
   background-color: #FFFFFF;
   border: 2px solid #E2E8F0;
-  padding-top: 30px;
+  padding: 0;
   border-radius: 8px;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column; 
 }
 
 .title {
-  margin: 0 auto 20px auto;
+  margin: 0;
+  padding: 0;
   text-align: center;
+  margin-top: 15px;
+  margin-bottom: 25px;
   font-weight: bold;
   font-size: 1.5em;
   color: #000000;
 }
 
 .fullname{
-  margin-left: 20px;
-
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
 }
 
+.input-name {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.email{
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-email {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.phone{
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-phone {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.password{
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-password {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.confirm-password{
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-confirm-password {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.register-button {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  background-color: #007bff;
+  color: #FFFFFF;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.register-button:hover {
+  background-color: #0056b3;
+}
+
+.reg-link {
+  margin: 0;
+  padding: 0;
+  margin-left: 130px;
+  margin-top: 10px;
+  color: #007bff;
+  text-decoration: none;
+}

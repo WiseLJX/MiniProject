@@ -25,28 +25,26 @@
           </button>
 
           <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
-          <a href="../modules/profile.html" class="nav-link active">Profile</a>
+          <a href="../modules/register.html" class="nav-link active">Profile</a>
         </nav>
     </header>
     <main class="regDetails">
       <div class="reg-card">
-        <label class= "title">Create Your Q-EATS Account</label><br></br>
-        <h2 class="fullname">Full Name*</h2><br></br> 
-        <input class="name" 
-              type="text"
-              id="name"
-              inputmode="latin-name"
-              pattern="[A-Za-z ]+"
-              placeholder="Enter your full name"><br></br> 
-        <input class="phone-number" 
-          type="tel" 
-          id = "phoneInput"
-          inputmode="numeric"
-          pattern="[0-9]*" 
-          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-          placeholder="Enter your phone number"><br></br> 
-
-          <button class="get-otp" id="getOtp">Get OTP</buttonclass=>
+        <h2 class= "title">Create Your Q-EATS Account</h2>
+        <h2 class="fullname">Full Name*</h2>
+        <input class="input-name" type="text" id="name" inputmode="latin-name" pattern="[A-Za-z ]+" placeholder="Enter your full name">
+        <h2 class="email">Email Address*</h2>
+        <input class="input-email" type="email" id="email" placeholder="Enter your email address">
+        <h2 class="phone">Phone Number*</h2>
+        <input class="input-phone" type="tel" id="phone" placeholder="Enter your phone number">
+        <h2 class="password">Password*</h2>
+        <input class="input-password" type="password" id="password" name="password" placeholder="Enter your password">
+        <h2 class="confirm-password">Confirm Password*</h2>
+        <input class="input-confirm-password" type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password">
+        <br />
+        <button class="register-button" id="registerBtn">Register Account</button>
+        <br />
+        <a href="../modules/login.html" class="reg-link">Already have an account? Login</a>
       </div>
     </main>
 

@@ -1,182 +1,88 @@
 body {
-    margin: 0;
-    padding: 0;
-    background-color: #FFFFFF;
-    min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF;
 }
 
-.loginDetails {
-    text-align: center; 
-    position: relative;
-    height: auto;
-    padding-bottom: 30px;
-}
-
-.content {
-    text-align: center; 
-    position: relative;
-}
-
-.logo {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin-top: 25px;
-}
-
-.phonenumber {
-    padding: 15px 0 5px 0;
-    color: #00dac6; 
-    font-size: 1.4em;
-}
-
-.phone-code,
-.phone-number {
-    width: 85%;
-    max-width: 320px;
-    box-sizing: border-box;
-    padding: 10px 14px;
-    font-size: 0.95em;
-    margin: 10px auto;
-    display: block;
-}
-
-.get-otp {
-    background-color: #00dac6;
-    color: #121212;
-    border: none;
-    width: 85%;
-    max-width: 320px;
-    padding: 12px 0;
-    font-size: 1em;
-    cursor: pointer;
-    border-radius: 5px;
-    margin: 20px auto 0;
-    display: block;
-    transition: background-color 0.5s, opacity 0.5s;
-    box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
-}
-
-.get-otp:hover {
-    background-color: #00bfa5;
-    opacity: 0.9;
-}
-
-.get-otp:active {
-    background-color: #009e8f;
-    opacity: 0.6;
-}
-
-.OTPverification {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px); /* ios safari compatibility */
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  padding: 15px;
-  box-sizing: border-box;
-}
-
-.OTPverification.active {
-  display: flex !important;
-}
-
-.OTPcard {
-  background-color: #1e1e1e;
-  border: 1px solid #333333;
-  width: 100%;
-  max-width: 370px;
-  padding: 24px 18px;
-  border-radius: 14px;
-  text-align: center;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-  box-sizing: border-box;
-  animation: modalPop 0.2s ease-out;
-}
-
-@keyframes modalPop {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.close-btn {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: none;
-  border: none;
-  color: #aaaaaa;
-  font-size: 1.8rem;
-  line-height: 1;
-  padding: 6px 10px;
-  cursor: pointer;
-  outline: none;
-}
-
-.close-btn:active {
-  color: #ffffff;
-}
-
-.OTPcard h3 {
-  color: #00dac6;
-  margin: 4px 0 6px 0;
-  font-size: 1.3rem;
-}
-
-.otp-desc {
-  color: #aaaaaa;
-  font-size: 0.85rem;
-  margin-bottom: 20px;
-}
-
-.otp-box-group {
+.regDetails {
   display: flex;
   justify-content: center;
-  gap: 7px;
-  margin-bottom: 20px;
-}
-
-.otp-input {
-  width: 46px;
-  height: 50px;
-  background-color: #121212;
-  border: 1.5px solid #00dac6;
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 1.4rem;
-  font-weight: bold;
-  text-align: center;
-  outline: none;
+  padding: 15px;
   box-sizing: border-box;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: #FFFFFF;
 }
 
-.otp-input:focus {
-  border-color: #ffffff;
-  box-shadow: 0 0 10px rgba(0, 218, 198, 0.6);
-}
-
-.verify-btn {
+.reg-card {
   width: 100%;
-  padding: 13px 0;
-  background-color: #00dac6;
-  color: #121212;
-  border: none;
+  max-width: 400px;
+  height: auto;              /* 取消固定高度，避免表单内容在手机上溢出边框 */
+  background-color: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  padding: 20px 15px;        /* 用卡片统一的左右内边距代替子元素的 margin-left */
   border-radius: 8px;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
   box-sizing: border-box;
 }
 
-.verify-btn:active {
-  background-color: #00bfa5;
+.title {
+  margin: 0 0 20px 0;
+  padding: 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.25em;         /* 手机端适当缩小字号，防止标题折行 */
+  color: #000000;
+}
+
+.fullname,
+.email,
+.phone,
+.password,
+.confirm-password {
+  display: block;            /* 确保标签独占一行 */
+  margin: 0 0 5px 0;
+  padding: 0;
+  font-weight: bold;
+  font-size: 0.95em;
+  color: #000000;
+}
+
+.input-name,
+.input-email,
+.input-phone,
+.input-password,
+.input-confirm-password {
+  width: 100%;               /* 撑满卡片内部可用宽度 */
+  padding: 12px 10px;        /* 加高点击区域，适配手机触控 */
+  margin: 0 0 15px 0;        /* 统一输入框之间的上下间距 */
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+  font-size: 16px;           /* 防止 iOS 浏览器点击输入框时自动放大页面 */
+}
+
+.register-button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 15px 0;
+  background-color: #007bff;
+  color: #FFFFFF;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.register-button:hover {
+  background-color: #0056b3;
+}
+
+.reg-link {
+  display: block;            /* 代替固定的 margin-left: 130px，在任何手机宽度下都能自动居中 */
+  text-align: center;
+  margin: 5px 0 0 0;
+  padding: 5px;
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #007bff;
+  text-decoration: none;
 }

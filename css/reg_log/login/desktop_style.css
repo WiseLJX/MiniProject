@@ -1,185 +1,129 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #121212;
-    background-image: 
-    radial-gradient(circle at 50% 0%, rgba(68, 222, 199, 0.15) 0%, transparent 60%);
-    
-    background-size: 100% 100%, 24px 24px;
+    background-color: #FFFFFF;
 }
 
-.welcome {
-    text-align: center; 
-    position: relative;
-    padding-top: 100px;
-    height: 145px;
+.logDetail {
+    display: flex;
+    justify-content: center; 
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
 }
 
-.welcome-title {
-    color: #00dac6; 
-    font-size: 2.5em;
-    margin-top: -20px;
+.logCard{
+  width: 490px;
+  max-width: 90%;
+  height: 360px;
+  background-color: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  padding: 0;
+  border-radius: 8px;
+  box-sizing: border-box;
+
 }
 
-.welcome-subtitle {
-    color: #00dac6;
-    font-size: 1.3em;
-    margin-top: -10px;
-}
-
-.loginDetails {
-    text-align: center; 
-    position: relative;
-    padding-bottom: 10px;
-    height: 655px;
-}
-
-.content {
-    text-align: center; 
-    bottom: 10px; 
-    position: relative;
-}
-
-.logo {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    margin-top: 120px;
-}
-
-.phonenumber {
-    padding: 10px 70px;
-    color: #00dac6; 
-    font-size: 2em;
-}
-
-.phone-code {
-    padding: 10px 50px;
-    font-size: 1em;
-}
-
-.phone-number {
-    padding: 10px 70px;
-    font-size: 1em;
-    margin-top: 30px;
-}
-
-.get-otp {
-    text-align: center;
-    background-color: #00dac6;
-    color: #121212;
-    border: none;
-    padding: 15px 60px;
-    font-size: 1em;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 20px;
-    transition: background-color 0.5s, opacity 0.5s;
-    box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
-}
-
-.get-otp:hover {
-    background-color: #00bfa5;
-    opacity: 0.9;
-}
-
-.get-otp:active {
-    background-color: #009e8f;
-    opacity: 0.6;
-}
-
-.OTPverification {
-    display: none; /*default hidden*/
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-.OTPverification.active {
-    display: flex; /* 显示时使用 flex 布局 */
-}
-
-.OTPcard {
-  background-color: #1e1e1e;
-  border: 1px solid #333;
-  width: 85%;
-  max-width: 370px;
-  padding: 25px 20px;
-  border-radius: 12px;
+.title {
+  margin: 0;
+  padding: 0;
   text-align: center;
-  position: relative;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-}
-
-.OTPcard h3 {
-  color: #00dac6;
-  margin: 0 0 8px 0;
-  font-size: 1.4rem;
-}
-
-.otp-desc {
-  color: #aaa;
-  font-size: 0.85rem;
-  margin-bottom: 20px;
-}
-
-.close-btn {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: none;
-  border: none;
-  color: #aaa;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-.close-btn:hover {
-  color: #fff;
-}
-
-.otp-box-group {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.otp-input {
-  width: 45px;
-  height: 50px;
-  background-color: #121212;
-  border: 1px solid #00dac6;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 1.4rem;
-  text-align: center;
-  outline: none;
-}
-
-.otp-input:focus {
-  box-shadow: 0 0 8px rgba(0, 218, 198, 0.5);
-}
-
-/* 验证提交按钮 */
-.verify-btn {
-  width: 100%;
-  padding: 12px;
-  background-color: #00dac6;
-  color: #121212;
-  border: none;
-  border-radius: 6px;
   font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-}
-.verify-btn:hover {
-  background-color: #00bfa5;
+  font-size: 1.5em;
+  color: #000000;
 }
 
+.email {
+  margin: 0;
+  padding: 0;
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-email {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 20px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.password {
+  margin: 0;
+  padding: 0;
+  margin-left: 23px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.input-password {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 20px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+.input-checkbox {
+  margin-left: 20px;
+  margin-bottom: 10px;
+  accent-color: #FFFFFF;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+}
+
+.forgot-password {
+  margin: 0;
+  padding: 0;
+  margin-left: 210px;
+  font-weight: bold;
+  font-size: 14px;
+  color:#2563EB;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.login-button {
+  width: 90%;
+  padding: 10px;
+  margin-left: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: #2563EB;
+}
+
+.reg-link {
+  margin: 0;
+  padding: 10px;
+  margin-left: 130px;
+  font-weight: bold;
+  font-size: 14px;
+  color:#2563EB;
+  text-decoration: none;
+}

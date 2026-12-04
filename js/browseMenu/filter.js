@@ -28,6 +28,7 @@ async function loadMenu() {
 // Convert data into HTML cards and insert them into the webpage
 function renderCards(items) {
   foodGrid.innerHTML = items.map(item => {
+    const statusText = String(item.stockStatus || '');
     const isAvail = statusText.toLowerCase() === 'available';
 
     return `
