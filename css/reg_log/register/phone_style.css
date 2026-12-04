@@ -15,10 +15,10 @@ body {
 .reg-card {
   width: 100%;
   max-width: 400px;
-  height: auto;              /* 取消固定高度，避免表单内容在手机上溢出边框 */
+  height: auto;            
   background-color: #FFFFFF;
   border: 2px solid #E2E8F0;
-  padding: 20px 15px;        /* 用卡片统一的左右内边距代替子元素的 margin-left */
+  padding: 20px 15px;        
   border-radius: 8px;
   box-sizing: border-box;
 }
@@ -28,7 +28,7 @@ body {
   padding: 0;
   text-align: center;
   font-weight: bold;
-  font-size: 1.25em;         /* 手机端适当缩小字号，防止标题折行 */
+  font-size: 1.25em;        
   color: #000000;
 }
 
@@ -37,7 +37,7 @@ body {
 .phone,
 .password,
 .confirm-password {
-  display: block;            /* 确保标签独占一行 */
+  display: block;            
   margin: 0 0 5px 0;
   padding: 0;
   font-weight: bold;
@@ -50,13 +50,13 @@ body {
 .input-phone,
 .input-password,
 .input-confirm-password {
-  width: 100%;               /* 撑满卡片内部可用宽度 */
-  padding: 12px 10px;        /* 加高点击区域，适配手机触控 */
-  margin: 0 0 15px 0;        /* 统一输入框之间的上下间距 */
+  width: 100%;               
+  padding: 12px 10px;        
+  margin: 0 0 15px 0;        
   box-sizing: border-box;
   border: 2px solid #E2E8F0;
   border-radius: 4px;
-  font-size: 16px;           /* 防止 iOS 浏览器点击输入框时自动放大页面 */
+  font-size: 16px;           
 }
 
 .register-button {
@@ -77,7 +77,7 @@ body {
 }
 
 .reg-link {
-  display: block;            /* 代替固定的 margin-left: 130px，在任何手机宽度下都能自动居中 */
+  display: block;            
   text-align: center;
   margin: 5px 0 0 0;
   padding: 5px;
