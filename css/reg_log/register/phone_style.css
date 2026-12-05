@@ -86,3 +86,19 @@ body {
   color: #007bff;
   text-decoration: none;
 }
+
+.input-error {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}
+
+.error-text {
+  color: #EF4444;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 0;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  display: none;
+}

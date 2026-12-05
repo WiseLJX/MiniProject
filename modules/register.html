@@ -28,28 +28,33 @@
           <a href="../modules/register.html" class="nav-link active">Profile</a>
         </nav>
     </header>
-    <main class="regDetails">
-      <div class="reg-card">
+    <div class="regDetails">
+      <form class="reg-card" id="register-card">
         <h2 class= "title">Create Your Q-EATS Account</h2>
         <h2 class="fullname">Full Name*</h2>
-        <input class="input-name" type="text" id="name" inputmode="latin-name" pattern="[A-Za-z ]+" placeholder="Enter your full name">
+        <input class="input-name" type="text" id="name" inputmode="latin-name" pattern="[A-Za-z ]+" placeholder="Enter your full name" required>
         <h2 class="email">Email Address*</h2>
-        <input class="input-email" type="email" id="email" placeholder="Enter your email address">
+        <input class="input-email" type="email" id="email" placeholder="Enter your email address" required>
+        <p class="error-text" id="email-repeat">Error: Email is already registered.</p>
+        <p class="error-text" id="email-error">Error: Please enter a valid email address(xxxx@xxxx.xxx).</p>
         <h2 class="phone">Phone Number*</h2>
-        <input class="input-phone" type="tel" id="phone" placeholder="Enter your phone number">
+        <input class="input-phone" type="tel" id="phone" placeholder="Enter your phone number" required>
         <h2 class="password">Password*</h2>
-        <input class="input-password" type="password" id="password" name="password" placeholder="Enter your password">
+        <input class="input-password" type="password" id="password" name="password" placeholder="Enter your password" required>
+        <p class="error-text" id="password-error">Error: Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.</p>
+        <p class="error-text" id="password-mismatch-error">Error: Passwords do not match.</p>
         <h2 class="confirm-password">Confirm Password*</h2>
-        <input class="input-confirm-password" type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password">
+        <input class="input-confirm-password" type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+        <p class="error-text" id="confirm-password-error">Error: Passwords do not match.</p>
         <br />
         <button class="register-button" id="registerBtn">Register Account</button>
         <br />
         <a href="../modules/login.html" class="reg-link">Already have an account? Login</a>
-      </div>
-    </main>
+      </form>
+    </div>
 
     <!--link scripts into the main file-->
-    <script src="../js/login/countrycode.js"></script>
-    <script src="../js/login/GetOtp.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/reg_log/register/storedata.js"></script>
   </body>
 </html>
