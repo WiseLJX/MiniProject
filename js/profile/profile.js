@@ -2,8 +2,6 @@ const SUPABASE_URL = 'https://oxjzyyknyqtlmjneyvcz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Ps9RLEusmLlAxdojEMtRVw_orYykr78';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const profileDetails = document.getElementById('profile-details');
-
 // When the page loads, fetch and display the user's profile information
 window.addEventListener('DOMContentLoaded', async () => {
 
@@ -62,3 +60,5 @@ async function editProfile(data) {
     </form>
   `;
 }
+
+as

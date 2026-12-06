@@ -47,10 +47,17 @@ loginForm.addEventListener('submit', async (e) => {
     return;
   }
 
-  sessionStorage.setItem('currentUserID', user.userID);
+  const userID = user.userID.trim().toUpperCase();
 
-  alert('Login successful!');
-  window.location.href = '../modules/home.html';
+  sessionStorage.setItem('currentUserID', userID);
+
+  if (userID.startsWith('A')) {
+    sessionStorage.setItem('userRole', 'admin');
+    window.location.href = '../modules/admin/admin-dashboard.html';
+  } else {
+    sessionStorage.setItem('userRole', 'user');
+    window.location.href = '../modules/home.html';
+  }
   
 });
 

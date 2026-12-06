@@ -31,6 +31,7 @@ registerForm.addEventListener('submit', async (e) => {
   const { data: latestUser } = await supabaseClient
   .from('USERS')
   .select('userID')
+  .like('userID', 'U%')
   .order('userID', { ascending: false })
   .limit(1);
 
