@@ -180,3 +180,9 @@ body {
   background-color: #FEF2F2 !important;
   outline: none;
 }
+
+.phone-error {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}

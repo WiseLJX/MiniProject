@@ -7,14 +7,19 @@ const registerForm = document.getElementById('register-card');
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  // Get references to the input fields and error message elements
   const emailInput = document.getElementById('email');
   const emailError = document.getElementById('email-repeat');
   const emailInvalidError = document.getElementById('email-error');
+  const phoneInput = document.getElementById('phone');
+  const phoneError = document.getElementById('phone-error');
   const passwordInput = document.getElementById('password');
   const passwordMismatchError = document.getElementById('password-mismatch-error');
   const confirmPasswordInput = document.getElementById('confirmPassword');
   const passwordError = document.getElementById('password-error');
   const confirmPasswordError = document.getElementById('confirm-password-error');
+
+  // Trim the input values to remove leading and trailing whitespace
   const fullName = document.getElementById('name').value.trim();
   const email = document.getElementById('email').value.trim();
   const phone = document.getElementById('phone').value.trim();
@@ -56,6 +61,25 @@ registerForm.addEventListener('submit', async (e) => {
     return;                                   // stop further execution, do not write to database
   }
 
+  if (phone.length > 11 || phone.length < 10 || !/^\d+$/.test(phone)) {
+    phoneInput.classList.add('phone-error');  // phone input box turns red
+    phoneError.style.display = 'block';
+    phoneError.textContent = 'Error: Please enter a valid phone number (10-11 digits).'; // show the error message
+    phoneInput.focus();
+    phoneInput.value = '';
+    return;
+  }
+
+  if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password) || !/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+    passwordInput.classList.add('password-wrong');
+    confirmPasswordInput.classList.add('password-wrong');
+    passwordError.style.display = 'block'; // show the error message
+    passwordInput.focus();                  // cursor returns to password input field
+    passwordInput.value = '';                // clear the password input field
+    confirmPasswordInput.value = '';                // clear the confirm password input field
+    return;
+  }
+
   if (password !== confirmPassword) {
     passwordInput.classList.add('password-mismatch');
     confirmPasswordInput.classList.add('password-mismatch');
@@ -93,8 +117,13 @@ registerForm.addEventListener('submit', async (e) => {
 
 // when user starts typing in the email field, remove the error message and red border
 document.getElementById('email').addEventListener('input', () => {
-  document.getElementById('email').classList.remove('input-error');
+  document.getElementById('email').classList.remove('email-repeat');
   document.getElementById('email-error').style.display = 'none';
+});
+
+document.getElementById('phone').addEventListener('input', () => {
+  document.getElementById('phone').classList.remove('phone-error');
+  document.getElementById('phone-error').style.display = 'none';
 });
 
 document.getElementById('password').addEventListener('input', () => {
