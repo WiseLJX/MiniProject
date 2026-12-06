@@ -25,8 +25,11 @@ body {
 }
 
 .title {
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
+  margin-top: 20px;
+  margin-bottom: 20px;
   text-align: center;
   font-weight: bold;
   font-size: 1.5em;
@@ -34,6 +37,7 @@ body {
 }
 
 .email {
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   margin-left: 23px;
@@ -46,7 +50,6 @@ body {
 .input-email {
   width: 90%;
   padding: 10px;
-  margin-bottom: 20px;
   margin-left: 20px;
   box-sizing: border-box;
   border: 2px solid #E2E8F0;
@@ -54,9 +57,11 @@ body {
 }
 
 .password {
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   margin-left: 23px;
+  margin-top: 10px;
   margin-bottom: 5px;
   font-weight: bold;
   font-size: 1em;
@@ -66,7 +71,6 @@ body {
 .input-password {
   width: 90%;
   padding: 10px;
-  margin-bottom: 20px;
   margin-left: 20px;
   box-sizing: border-box;
   border: 2px solid #E2E8F0;
@@ -74,6 +78,7 @@ body {
 }
 
 .input-checkbox {
+  margin-top: 10px;
   margin-left: 20px;
   margin-bottom: 10px;
   accent-color: #FFFFFF;

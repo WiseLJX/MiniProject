@@ -37,6 +37,7 @@
 }
 
 .food-name {
+  font-family: Arial, sans-serif;
   margin-left: 10px;
   margin-top:0px;
   font-size: 1.8em;
@@ -44,6 +45,7 @@
 }
 
 .price {
+  font-family: Arial, sans-serif;
   margin-left: 10px;
   margin-top: -25px;
   font-size: 1em;
@@ -51,6 +53,7 @@
 }
 
 .add-to-cart {
+  font-family: Arial, sans-serif;
   margin-top: -20px;
   font-size: 1.2em;
   width: 100%;

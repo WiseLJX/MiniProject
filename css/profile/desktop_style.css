@@ -1,0 +1,161 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+}
+
+.profileDetails {
+    display: flex;
+    flex-direction: row;
+    margin: 20px;
+}
+
+.profile-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #E2E8F0;
+  width: 30%;
+  height: 750px;
+  margin: 0;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+}
+
+.profile-name{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1D4ED8;
+  color:#FFFFFF;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  height: 80px;
+  width: 80px;
+  border-radius: 80px;
+  margin: 0 auto 20px auto;
+}
+
+.profile-fullname{
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin-bottom: -10px;
+}
+
+.profile-email{
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  color: #6B7280;
+}
+
+.status{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto 20px auto;
+  background-color: #D1FAE5;
+  color: #166534;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  height: 25px;
+  width: 200px;
+  border-radius: 5px;
+}
+
+.edit-profile-form {
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #E2E8F0;
+  width: 64%;
+  margin: 0;
+  margin-left: 20px;
+}
+
+.Edittitle {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.name {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  margin-top: 15px;
+  font-size: 1.0em;
+  font-weight: normal;
+}
+
+.fullName {
+  margin: 0;
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 1.0em;
+  font-weight: normal;
+  width: 95%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+}
+
+.phone {
+  margin: 0;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 1.0em;
+  font-weight: normal
+}
+
+.edit-phone {
+  margin: 0;
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 1.0em;
+  font-weight: normal;
+  width: 95%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+}
+
+.save-button {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #1D4ED8;
+  border: none;
+  color: #FFFFFF;
+  border-radius: 7px;
+  width: 160px;
+  font-weight: bold;
+  font-size:1.0em;
+  transition: background-color 0.3s;
+}
+
+
+.save-button:hover {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+.danger-zone {
+  border-top: 1px solid #FECACA;
+  padding-top: 24px;
+  margin-top: 24px; 
+  color: #DC2626;
+  font-family: Arial, sans-serif;
+  font-size: 1.0em;
+}
+
+.deactivate-button {
+  color: #DC2626;
+  background-color: #FEF2F2;
+  border: 2px solid #FCA5A5;
+  border-radius: 7px;
+  padding: 10px;
+  width: 200px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  font-size: 1.0em;
+}

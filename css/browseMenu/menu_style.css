@@ -84,6 +84,7 @@
 }
 
 .food-name {
+  font-family: Arial, sans-serif;
   margin-left: 10px;
   margin-top:0px;
   font-size: 1.8em;
@@ -100,6 +101,7 @@
 }
 
 .price {
+  font-family: Arial, sans-serif;
   font-size: 1.05em;
   color: #2f855a;
   font-weight: bold;
@@ -110,6 +112,7 @@
 }
 
 .status-badge {
+  font-family: Arial, sans-serif;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.85em;
@@ -127,6 +130,7 @@
 }
 
 .add-to-cart {
+  font-family: Arial, sans-serif;
   margin-top: -20px;
   font-size: 1.2em;
   width: 100%;

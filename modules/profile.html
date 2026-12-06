@@ -8,6 +8,8 @@
     <!--link css into the main file-->
     <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
     <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/profile/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/profile/phone_style.css" media="(max-width: 768px)" />
   </head>
     <body>
       <header class="navbar">
@@ -26,5 +28,10 @@
           <a href="../modules/profile.html" class="nav-link active">Profile</a>
         </nav>
       </header>
+      <div class="profileDetails" id="profile-details"></div>
+
+      <!--link scripts into the main file-->
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/profile/profile.js"></script>
     </body>
 </html>

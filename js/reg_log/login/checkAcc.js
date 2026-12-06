@@ -10,6 +10,7 @@ loginForm.addEventListener('submit', async (e) => {
   // Trim the input values to remove leading and trailing whitespace
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
+  const passwordHash = btoa(password); // Hash the password using Base64 encoding
 
   // Get references to the input fields and error message elements
   const emailInput = document.getElementById('email');
@@ -20,8 +21,13 @@ loginForm.addEventListener('submit', async (e) => {
   // Check if the email exists in the USERS table
   const { data: existingUsers, error: checkError } = await supabaseClient
     .from('USERS')
-    .select('email')
-    .eq('email', email);
+    .select('*')
+    .eq('email', email)
+
+  if (checkError) {
+    console.error('Database error:', checkError);
+    return;
+  }
   
   // If the email does not exist, show an error message and stop the login process
   if (!existingUsers || existingUsers.length === 0) {
@@ -32,8 +38,21 @@ loginForm.addEventListener('submit', async (e) => {
     return;                                   // stop further execution, do not proceed with login
   }
 
-});
+  const user = existingUsers[0];
+  if (user.passwordHash !== passwordHash) {
+    passwordInput.classList.add('password-wrong');
+    passwordError.style.display = 'block';
+    passwordInput.focus();
+    passwordInput.value = '';
+    return;
+  }
 
+  sessionStorage.setItem('currentUserID', user.userID);
+
+  alert('Login successful!');
+  window.location.href = '../modules/home.html';
+  
+});
 
 document.getElementById('email').addEventListener('input', () => {
   document.getElementById('email').classList.remove('email-not-found');

@@ -24,6 +24,7 @@ body {
 }
 
 .title {
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   text-align: center;
@@ -35,6 +36,7 @@ body {
 }
 
 .fullname{
+  font-family: Arial, sans-serif;
   margin-left: 23px;
   margin-bottom: 5px;
   font-weight: bold;
@@ -52,6 +54,7 @@ body {
 }
 
 .email{
+  font-family: Arial, sans-serif;
   margin-left: 23px;
   margin-bottom: 5px;
   font-weight: bold;
@@ -69,6 +72,7 @@ body {
 }
 
 .phone{
+  font-family: Arial, sans-serif;
   margin-left: 23px;
   margin-bottom: 5px;
   font-weight: bold;
@@ -86,6 +90,7 @@ body {
 }
 
 .password{
+  font-family: Arial, sans-serif;
   margin-left: 23px;
   margin-bottom: 5px;
   font-weight: bold;
@@ -103,6 +108,7 @@ body {
 }
 
 .confirm-password{
+  font-family: Arial, sans-serif;
   margin-left: 23px;
   margin-bottom: 5px;
   font-weight: bold;
