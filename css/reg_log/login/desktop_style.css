@@ -127,3 +127,25 @@ body {
   color:#2563EB;
   text-decoration: none;
 }
+
+.error-text {
+  color: #EF4444;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 20px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  display: none;
+}
+
+.email-not-found {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}
+
+.password-wrong {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}

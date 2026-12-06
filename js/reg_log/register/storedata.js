@@ -9,8 +9,7 @@ registerForm.addEventListener('submit', async (e) => {
 
   // Get references to the input fields and error message elements
   const emailInput = document.getElementById('email');
-  const emailError = document.getElementById('email-repeat');
-  const emailInvalidError = document.getElementById('email-error');
+  const emailError = document.getElementById('email-repeat-error');
   const phoneInput = document.getElementById('phone');
   const phoneError = document.getElementById('phone-error');
   const passwordInput = document.getElementById('password');
@@ -28,7 +27,6 @@ registerForm.addEventListener('submit', async (e) => {
 
   emailInput.classList.remove('input-error');
   emailError.style.display = 'none';
-  emailInvalidError.style.display = 'none';
 
   const { data: latestUser } = await supabaseClient
   .from('USERS')
@@ -86,7 +84,6 @@ registerForm.addEventListener('submit', async (e) => {
     passwordMismatchError.style.display = 'block'; // show the error message
     confirmPasswordError.style.display = 'block'; // show the error message
     passwordInput.focus();                  // cursor returns to password input field
-    confirmPasswordInput.focus();                  // cursor returns to confirm password input field
     passwordInput.value = '';                // clear the password input field
     confirmPasswordInput.value = '';                // clear the confirm password input field
     return;
@@ -118,7 +115,7 @@ registerForm.addEventListener('submit', async (e) => {
 // when user starts typing in the email field, remove the error message and red border
 document.getElementById('email').addEventListener('input', () => {
   document.getElementById('email').classList.remove('email-repeat');
-  document.getElementById('email-error').style.display = 'none';
+  document.getElementById('email-repeat-error').style.display = 'none';
 });
 
 document.getElementById('phone').addEventListener('input', () => {
@@ -127,6 +124,13 @@ document.getElementById('phone').addEventListener('input', () => {
 });
 
 document.getElementById('password').addEventListener('input', () => {
+  document.getElementById('password').classList.remove('password-wrong');
+  document.getElementById('confirmPassword').classList.remove('password-wrong');
+  document.getElementById('password-error').style.display = 'none';
+  document.getElementById('confirm-password-error').style.display = 'none';
+});
+
+document.getElementById('confirmPassword').addEventListener('input', () => {
   document.getElementById('password').classList.remove('password-mismatch');
   document.getElementById('password-error').style.display = 'none';
   document.getElementById('password-mismatch-error').style.display = 'none';

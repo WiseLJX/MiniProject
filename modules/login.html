@@ -29,12 +29,14 @@
         </nav>
     </header>
     <main class="logDetail">
-      <div class="logCard">
+      <form class="logCard">
         <h2 class="title">Q-EATS Secure Login Portal</h2>
         <h2 class="email">Email Address</h2>
         <input class="input-email" type="email" id="email" name="email" placeholder="Enter your email address" required>
+        <p class="error-text" id="email-not-found-error">Email not found. Please register or check your email address.</p>
         <h2 class="password">Password</h2>
         <input class="input-password" type="password" id="password" name="password" placeholder="Enter your password" required>
+        <p class="error-text" id="password-wrong-error">Incorrect password. Please try again.</p>
         <br />
         <input class="input-checkbox" type="checkbox" id="rememberMe" name="rememberMe" value="yes" checked>
         <h for="rememberMe">Remember Me</h>
@@ -43,7 +45,11 @@
         <button class="login-button" id="loginBtn">Login to Portal</button>
         <a href="../modules/register.html" class="reg-link">Don't have an account? Register</a>
         <br />
-      </div>
+      </form>
     </main>
+
+    <!--link scripts into the main file-->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/reg_log/login/logindata.js"></script>
   </body>
 </html>
