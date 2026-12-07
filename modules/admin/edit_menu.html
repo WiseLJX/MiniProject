@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <link rel="icon" href="../../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../../css/editMenu/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../../css/editMenu/phone_style.css" media="(max-width: 768px)" />
+  </head>
+    <body>
+      <header class="navbar">
+        <a href="../admin/edit_menu.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../admin/edit_menu.html" class="nav-link active">Edit Menu</a>
+          <a href="../admin/edit_promotion.html" class="nav-link">Edit Promotion</a>
+        </nav>
+      </header>
+      <main class="EditMenuDetail">
+        <form class="Edit-menu-card" id="edit-menu-card">
+          <h2 class="portal-title">Admin Portal — Add / Edit Menu Item</h2>
+          <div class="fi-row">
+            <p class="item-name">Item Name*</p>
+            <p class="category-choice">Category*</p>
+          </div>
+          <div class="se-row">
+            <input class="input-itemName" type="text" id="itemName" name="itemName" placeholder="Enter Item Name" required>
+            <select class="category" name="category" id="category-choice">
+              <option value="">--Please choose an option--</option>
+              <option value="main">Main Course</option>
+              <option value="dessert">Dessert</option>
+              <option value="beverages">Beverages</option>
+            </select>
+          </div>
+          <p class="unit-price">Unit Price (RM)*</p>
+          <input class="input-unitPrice" type="number" id="unitPrice" name="unitPrice" placeholder="Enter Unit Price" required>
+          <p class="description">Description</p>
+          <textarea class="input-description" type="text" id="description" name="description" rows="4" placeholder="Enter Description..."></textarea>
+          <div class="th-row">
+            <input class="checkbox-status" type="checkbox" id="check-status" name="check-status" value="no" checked>
+            <p class="status">Stock Status: </p>
+          </div>
+          <button class="save-button" id="save-btn">Save Menu Item</button>
+        </form>
+      </main>
+    </body>
+</html>

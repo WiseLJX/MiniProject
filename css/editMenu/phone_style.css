@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF;
+}
+
+.EditMenuDetail {
+  display: flex;
+  justify-content: center;
+  margin: 12px;
+}
+
+.Edit-menu-card {
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid #E2E8F0;
+  width: 92%;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.portal-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  font-family: Arial, sans-serif;
+}
+
+.fi-row,
+.se-row {
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.th-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 12px 0;
+  font-family: Arial, sans-serif;
+}
+
+.item-name,
+.category-choice {
+  margin: 15px 0 0 0;
+  padding: 0;
+  width: 100%;
+}
+
+.input-itemName,
+.category {
+  margin: 5px 0 0 0;
+  padding: 10px;
+  width: 100%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.unit-price,
+.description {
+  margin: 15px 0 0 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.input-unitPrice {
+  margin: 5px 0 0 0;
+  padding: 10px;
+  width: 100%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.input-description {
+  margin: 5px 0 0 0;
+  padding: 10px;
+  height: 80px;
+  width: 100%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.checkbox-status {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #2563EB;
+  cursor: pointer;
+}
+
+.status {
+  margin: 0 0 0 10px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+  font-family: Arial, sans-serif;
+}
+
+.save-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.0em;
+}

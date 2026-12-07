@@ -1,0 +1,140 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+}
+
+.EditMenuDetail{
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+.Edit-menu-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #E2E8F0;
+  width: 70%;
+  height: 420px;
+  margin: 0;
+}
+
+.portal-title {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.fi-row,
+.se-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-family: Arial, sans-serif;
+}
+
+.th-row {
+  display: flex;
+  flex-direction: row;
+  font-family: Arial, sans-serif;
+}
+
+.item-name {
+  margin: 0;
+  padding: 0;
+  margin-top: 15px;
+  width: 30%;
+}
+
+.category-choice {
+  margin: 0;
+  padding: 0;
+  margin-top: 15px;
+  margin-right: 90px;
+  width: 30%;
+}
+
+.input-itemName{
+  margin:0;
+  padding: 10px;
+  margin-top: 5px;
+  width: 45%;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+}
+
+.category {
+  margin:0;
+  padding: 10px;
+  margin-top: 5px;
+  width: 45%;
+  margin-right: 5px;
+  text-align: center;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+}
+
+.unit-price{
+  margin: 0;
+  padding: 0;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.input-unitPrice{
+  margin:0;
+  padding: 10px;
+  margin-top: 5px;
+  width: 95%;
+  margin-right: 10px;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+}
+
+.description {
+  margin: 0;
+  padding: 0;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.input-description {
+  margin:0;
+  padding: 10px;
+  margin-top: 5px;
+  height: 60px;
+  width: 95%;
+  margin-right: 10px;
+  border: 2px solid #E2E8F0;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+}
+
+.checkbox-status {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  accent-color: #FFFFFF;
+  cursor: pointer;
+  position: relative;
+}
+
+.status {
+  margin-left: 10px;
+  font-weight: bold;
+  font-size: 1em;
+  color: #000000;
+  font-family: Arial, sans-serif;
+}
+
+.save-button {
+  width: 35%;
+  padding: 10px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.0em;
+}

@@ -114,3 +114,15 @@ body {
   margin-bottom: 10px;
   display: none;
 }
+
+.email-not-found {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}
+
+.password-wrong {
+  border: 2px solid #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  outline: none;
+}

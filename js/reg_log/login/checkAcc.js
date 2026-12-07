@@ -53,7 +53,7 @@ loginForm.addEventListener('submit', async (e) => {
 
   if (userID.startsWith('A')) {
     sessionStorage.setItem('userRole', 'admin');
-    window.location.href = '../modules/admin/admin-dashboard.html';
+    window.location.href = '../modules/admin/edit_menu.html';
   } else {
     sessionStorage.setItem('userRole', 'user');
     window.location.href = '../modules/home.html';
