@@ -32,10 +32,10 @@
         <section class="tracker-card">
           <div class="tracker-header">
             <div class="order-meta">
-              <h3 id="trackerTitle">Order #<span id="displayOrderID">ORD5001</span> Status Tracker</h3>
+              <h3 id="trackerTitle">Order #<span id="displayOrderID"></span> Status Tracker</h3>
               <p id="orderSubInfo" class="order-sub">Placed on --/--/---- --:-- • Table / Pickup</p>
             </div>
-            <span id="statusBadge" class="status-badge">Status: Preparing</span>
+            <span id="statusBadge" class="status-badge"></span>
           </div>
           <hr class="divider" />
           <div class="tracker-bar">
@@ -60,16 +60,13 @@
           </table>
         </section>
       </main> 
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
+      <script src="../js/trackOrder/trackOrder.js"></script>
     </body>
 </html>
 
-
-      <!-- UNIQUE FEATURE: LIVE ORDER STATUS TRACKER -->
-      
-
-      <!-- ============================================ -->
-      <!-- MODULE 6: PAYMENT & RECEIPT MANAGEMENT       -->
-      <!-- ============================================ -->
       <section class="card">
         <h2>Module 6: Payment &amp; Receipt Management</h2>
 

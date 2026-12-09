@@ -58,20 +58,20 @@ async function handleCompleteOrder() {
 
   try {
     // Detect the last orderID and generate a brand-new orderID.
-    const newOrderID = await generateNextOrderID();
+    const sharedOrderID = 'ORD' + Date.now();
+    const currentUserID = localStorage.getItem('userID') || 'U001';
 
     const subTotal = cart.reduce(
       (sum, item) => sum + Number(item.unitPrice) * Number(item.qty),
       0
     );
 
-    const currentUserID = localStorage.getItem('userID') || 'U001';
-
+    
     // insert into the main order table (ORDERS) to satisfy foreign key constraints.
     const { error: orderError } = await supabaseClient
       .from('ORDERS')
       .insert([{
-        orderID: newOrderID,
+        orderID: sharedOrderID,
         userID: currentUserID,
         orderDateTime: now,
         subtotalAmt:Number(subTotal.toFixed(2)),
@@ -89,7 +89,7 @@ async function handleCompleteOrder() {
       const price = Number(item.unitPrice);
       const qty = Number(item.qty);
       return {
-        orderID: newOrderID,
+        orderID: sharedOrderID,
         itemID: item.itemID,
         quantity: qty,
         unitPrice: price,
@@ -110,10 +110,10 @@ async function handleCompleteOrder() {
     }
 
     // Save the newly generated orderID for subsequent order tracking, and clear the shopping cart.
-    localStorage.setItem('qeats_last_order_id', newOrderID);
+    localStorage.setItem('qeats_last_order_id', sharedOrderID);
     localStorage.removeItem('qeats_cart');
 
-    alert(`Order placed successfully! Your Order ID is ${newOrderID}`);
+    alert(`Order placed successfully! Your Order ID is ${sharedOrderID}`);
     window.location.href = '../modules/trackOrder.html';
 
   } catch (err) {
