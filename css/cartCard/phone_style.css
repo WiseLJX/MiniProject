@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  background-color: #FFFFFF;
+  font-family: Arial, sans-serif;
+}
+
+.cart-title {
+  width: 92%;
+  margin: 15px auto;
+  padding: 0;
+  font-size: 1.4em;
+}
+
+.cart-table {
+  margin: 0 auto;
+  width: 92%;
+  border-collapse: collapse;
+  border: 1px solid #E2E8F0;
+  display: block;
+  overflow-x: auto; /* Allows horizontal swipe on narrow phone screens without squishing columns */
+}
+
+.cart-table thead {
+  display: block;
+  min-width: 580px;
+  background-color: #FFFFFF;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.cart-table tbody {
+  display: block;
+  min-width: 580px;
+  max-height: 360px; /* Adjusted for mobile viewport height */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cart-card {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 0.95em;
+  word-wrap: break-word;
+}
+
+.cart-table th:nth-child(1), .cart-table td:nth-child(1) { width: 34%; }
+.cart-table th:nth-child(2), .cart-table td:nth-child(2) { width: 16%; }
+.cart-table th:nth-child(3), .cart-table td:nth-child(3) { width: 20%; }
+.cart-table th:nth-child(4), .cart-table td:nth-child(4) { width: 16%; }
+.cart-table th:nth-child(5), .cart-table td:nth-child(5) { width: 14%; }
+
+.cart-se-row {
+  display: flex;
+  flex-direction: column; /* Stacks total and button vertically on phone */
+  align-items: stretch;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: 20px auto 30px;
+  width: 92%;
+  padding: 0;
+}
+
+.total-text {
+  margin: 0;
+  padding: 0;
+  font-size: 1.25em;
+  text-align: right;
+}
+
+.btn-green {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1em;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-green:active {
+  background-color: #1D4ED8;
+}
+
+.btn-blue {
+  padding: 4px 8px;
+  font-size: 0.9em;
+}
+
+.btn-red {
+  height: auto;
+  width: auto;
+  padding: 6px 8px;
+  border: none;
+  background-color: #FFFFFF;
+  color: #DC2626;
+  font-size: 0.9em;
+  cursor: pointer;
+}

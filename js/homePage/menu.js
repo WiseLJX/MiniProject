@@ -19,9 +19,9 @@ async function showMenu() {
       </div>
       <h2 class="food-name">${item.itemName}</h2>
       <p class="price">RM ${Number(item.unitPrice).toFixed(2)} • ⭐ ${item.averageRating}</p>
-      <button type="button" class="add-to-cart" data-id="${item.itemID}">
-        Add to Cart
-      </button>
+     <button type="button" class="add-to-cart" data-id="${item.itemID}" data-name="${item.itemName}" data-price="${item.unitPrice}">
+    Add to Cart
+  </button>
     </div>
   `).join('');
 }

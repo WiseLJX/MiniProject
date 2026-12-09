@@ -29,7 +29,19 @@
         </nav>
       </header>
       <main class="cartDetails">
-        
+        <h2 class="cart-title">Shopping Cart & Order Summary</h2>
+        <table class="cart-table">
+          <thead>
+            <tr class="cart-card">
+              <th>Dish Name</th>
+              <th>Unit Price (RM)</th>
+              <th>Quantity</th>
+              <th>Subtotal (RM)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cart-tbody"></tbody>
+        </table> 
         <div class="cart-se-row">
           <strong id="cartTotal" class="total-text">Grand Total: RM 0.00</strong>
           <button type="button" class="btn-green" onclick="window.location.href=''">Confirm &amp; Place Order</button>
@@ -37,6 +49,7 @@
       </main>
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
       <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
       <script src="../js/cart/cart.js"></script>
     </body>
 </html>

@@ -42,8 +42,8 @@ function renderCards(items) {
           </span>
         </div>
 
-        <button type="button" class="add-to-cart" data-id="${item.itemID} data-name="${item.itemName}"" ${isAvail ? '' : 'disabled'}>
-          ${isAvail ? 'Add to Cart' : 'Unavailable'}
+        <button type="button" class="add-to-cart" data-id="${item.itemID}" data-name="${item.itemName}" data-price="${item.unitPrice}"  ${isAvail ? '' : 'disabled'}>
+           ${isAvail ? 'Add to Cart' : 'Unavailable'}
         </button>
       </div>
     `;

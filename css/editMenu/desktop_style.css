@@ -2,6 +2,7 @@ body{
     margin: 0;
     padding: 0;
     background-color: #FFFFFF;
+    font-family: Arial, sans-serif;
 }
 
 .EditMenuDetail{
@@ -22,7 +23,7 @@ body{
 .portal-title {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  
 }
 
 .fi-row,
@@ -30,13 +31,13 @@ body{
   display: flex;
   flex-direction: row;
   gap: 20px;
-  font-family: Arial, sans-serif;
+  
 }
 
 .th-row {
   display: flex;
   flex-direction: row;
-  font-family: Arial, sans-serif;
+  
 }
 
 .item-name,
@@ -63,7 +64,6 @@ body{
   margin: 0;
   padding: 0;
   margin-top: 15px;
-  font-family: Arial, sans-serif;
 }
 
 .input-unitPrice{
@@ -79,7 +79,7 @@ body{
   margin: 0;
   padding: 0;
   margin-top: 15px;
-  font-family: Arial, sans-serif;
+  
 }
 
 .input-description {
@@ -90,7 +90,7 @@ body{
   width: 97%;
   border: 2px solid #E2E8F0;
   border-radius: 7px;
-  font-family: Arial, sans-serif;
+  
 }
 
 .checkbox-status {
@@ -106,7 +106,7 @@ body{
   font-weight: bold;
   font-size: 1em;
   color: #000000;
-  font-family: Arial, sans-serif;
+  
 }
 
 .save-button {
@@ -117,7 +117,7 @@ body{
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  font-family: Arial, sans-serif;
+  
   font-weight: bold;
   font-size: 1.0em;
 }
