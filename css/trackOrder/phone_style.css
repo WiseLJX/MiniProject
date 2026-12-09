@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  background-color: #F8FAFC;
+  font-family: Arial, sans-serif;
+  color: #0F172A;
+}
+
+.track-wrapper {
+  width: 94%;
+  margin: 14px auto 30px;
+}
+
+.screen-banner {
+  background-color: #091326;
+  color: #FFFFFF;
+  padding: 14px 16px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.module-badge {
+  display: inline-block;
+  background-color: #EAB308;
+  color: #091326;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.banner-left h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.banner-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #CBD5E1;
+}
+
+.tracker-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 18px 16px;
+}
+
+.tracker-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-meta h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.05rem;
+}
+
+.order-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.status-badge {
+  align-self: flex-start;
+  background-color: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  margin: 14px 0 18px;
+}
+
+.tracker-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.step {
+  padding: 11px 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background-color: #E2E8F0;
+  color: #475569;
+}
+
+.step.done {
+  background-color: #059669;
+  color: #FFFFFF;
+}
+
+.step.active {
+  background-color: #F59E0B;
+  color: #FFFFFF;
+}
+
+.status-hint {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #64748B;
+}
+
+.history-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.history-title {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  border: 1px solid #E2E8F0;
+}
+
+.history-table th,
+.history-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 0.85rem;
+}
+
+.history-table th {
+  background-color: #F8FAFC;
+}

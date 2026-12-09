@@ -42,7 +42,7 @@ function renderCart() {
           <td>
             <button type="button" class="btn-blue" onclick="updateQty(${index}, -1)">-</button>
             <span>${item.qty}</span>
-            <button type="button" class="btn-blue" onclick="updateQty(${index}, 1)" ${item.qty >= 99 ? 'disabled' : ''}>+</button>
+            <button type="button" class="btn-blue" onclick="updateQty(${index}, 1)" ${item.qty >= 50 ? 'disabled' : ''}>+</button>
           </td>
           <td>${subtotal.toFixed(2)}</td>
           <td>
@@ -61,8 +61,8 @@ function renderCart() {
 function updateQty(index, delta) {
   const newQty = cart[index].qty + delta;
 
-  if (newQty > 99) {
-    alert('Maximum quantity allowed per item is 99.');
+  if (newQty > 50) {
+    alert('Maximum quantity allowed per item is 50.');
     return;
   }
 

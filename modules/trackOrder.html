@@ -8,6 +8,8 @@
     <!--link css into the main file-->
     <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
     <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/trackOrder/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/trackOrder/phone_style.css" media="(max-width: 768px)" />
   </head>
     <body>
       <header class="navbar">
@@ -26,69 +28,44 @@
           <a href="../modules/profile.html" class="nav-link">Profile</a>
         </nav>
       </header>
+      <main class="track-wrapper">
+        <section class="tracker-card">
+          <div class="tracker-header">
+            <div class="order-meta">
+              <h3 id="trackerTitle">Order #<span id="displayOrderID">ORD5001</span> Status Tracker</h3>
+              <p id="orderSubInfo" class="order-sub">Placed on --/--/---- --:-- • Table / Pickup</p>
+            </div>
+            <span id="statusBadge" class="status-badge">Status: Preparing</span>
+          </div>
+          <hr class="divider" />
+          <div class="tracker-bar">
+            <div id="step1" class="step">1. Pending</div>
+            <div id="step2" class="step">2. Preparing</div>
+            <div id="step3" class="step">3. Ready</div>
+            <div id="step4" class="step">4. Competed</div>
+          </div>
+          <p id="statusHint" class="status-hint">Kitchen staff are currently cooking your meal. Please wait for pickup alert.</p>
+          <h4 class="history-title">Order History</h4>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Items</th>
+                <th>Total (RM)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orderBody"></tbody>
+          </table>
+        </section>
+      </main> 
     </body>
 </html>
 
-    <main class="container">
-      <!-- Validation Message Box (Green = Success, Red = Error) -->
-      <div id="msgBox" class="msg-box hidden"></div>
-
-      <!-- ============================================ -->
-      <!-- MODULE 5: SHOPPING CART & ORDER MANAGEMENT   -->
-      <!-- ============================================ -->
-      <section class="card">
-        <h2>Module 5: Shopping Cart &amp; Order Management</h2>
-
-        <!-- Add Dish to Cart -->
-        <div class="form-row">
-          <select id="dishSelect">
-            <option value="">-- Select a Dish --</option>
-            <option value="Nasi Lemak|8.50">Nasi Lemak (RM 8.50)</option>
-            <option value="Chicken Rice|9.00">Chicken Rice (RM 9.00)</option>
-            <option value="Beef Burger|12.50">Beef Burger (RM 12.50)</option>
-            <option value="Iced Lemon Tea|4.00">Iced Lemon Tea (RM 4.00)</option>
-          </select>
-          <input type="number" id="qtyInput" value="1" placeholder="Qty (1-99)" />
-          <button type="button" class="btn orange" onclick="addToCart()">+ Add to Cart</button>
-        </div>
-
-        <!-- Checkout Section -->
-        <div class="checkout-row">
-          <div class="form-row" style="margin: 0;">
-            <input type="text" id="promoInput" placeholder="Promo Code (QEATS10)" />
-            <strong id="cartTotal" class="total-text">Total: RM 0.00</strong>
-          </div>
-          <button type="button" class="btn green" onclick="placeOrder()">Confirm &amp; Place Order</button>
-        </div>
-      </section>
 
       <!-- UNIQUE FEATURE: LIVE ORDER STATUS TRACKER -->
-      <section class="card">
-        <h2>Live Order Status Tracker &amp; Order History</h2>
-        <p id="trackerTitle" class="tracker-title">
-          Place an order or click "Track" below to view live preparation status.
-        </p>
-
-        <div class="tracker-bar">
-          <div id="step1" class="step">1. Pending</div>
-          <div id="step2" class="step">2. Preparing</div>
-          <div id="step3" class="step">3. Ready</div>
-        </div>
-
-        <!-- Order History Table -->
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Items</th>
-              <th>Total (RM)</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="orderBody"></tbody>
-        </table>
-      </section>
+      
 
       <!-- ============================================ -->
       <!-- MODULE 6: PAYMENT & RECEIPT MANAGEMENT       -->
