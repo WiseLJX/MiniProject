@@ -1,8 +1,3 @@
-// supabase's url and key
-const SUPABASE_URL = 'https://oxjzyyknyqtlmjneyvcz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Ps9RLEusmLlAxdojEMtRVw_orYykr78';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const foodGrid = document.getElementById('food-grid');
 const filterButtons = document.querySelectorAll('.category-btn');
 const searchInput = document.getElementById('dishesInput');
@@ -47,7 +42,7 @@ function renderCards(items) {
           </span>
         </div>
 
-        <button type="button" class="add-to-cart" data-id="${item.itemID}" ${isAvail ? '' : 'disabled'}>
+        <button type="button" class="add-to-cart" data-id="${item.itemID} data-name="${item.itemName}"" ${isAvail ? '' : 'disabled'}>
           ${isAvail ? 'Add to Cart' : 'Unavailable'}
         </button>
       </div>

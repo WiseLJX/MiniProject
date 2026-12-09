@@ -19,8 +19,8 @@
           <a href="../modules/browseMenu.html" class="nav-link active">Browse Menu</a>
           <a href="../modules/promotions.html" class="nav-link">Promotions</a>
           <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
-          <button type="button" class="cart-btn" id="open-cart-btn">
-            Cart (<span id="cart-count">-</span>)
+          <button type="button" class="cart-btn" id="open-cart-btn" onclick="window.location.href='../modules/cart.html'">
+            Cart (<span id="cart-count">0</span>)
           </button>
 
           <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
@@ -41,6 +41,8 @@
         <div class="food-grid" id="food-grid"></div>
       </section>
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
       <script src="../js/browseMenu/filter.js"></script>
+      <script src="../js/cart/addtocart.js"></script>
     </body>
 </html>

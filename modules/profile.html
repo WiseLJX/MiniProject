@@ -20,8 +20,8 @@
           <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
           <a href="../modules/promotions.html" class="nav-link">Promotions</a>
           <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
-          <button type="button" class="cart-btn" id="open-cart-btn">
-            Cart (<span id="cart-count">-</span>)
+          <button type="button" class="cart-btn" id="open-cart-btn" onclick="window.location.href='../modules/cart.html'">
+            Cart (<span class="cart-count" id="cart-count">0</span>)
           </button>
 
           <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
@@ -32,6 +32,7 @@
 
       <!--link scripts into the main file-->
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
       <script src="../js/profile/profile.js"></script>
     </body>
 </html>
