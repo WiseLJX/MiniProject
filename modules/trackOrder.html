@@ -59,61 +59,13 @@
             <tbody id="orderBody"></tbody>
           </table>
         </section>
+        <div class="last-row">
+          <button type="button" id="payment" class="payment" onclick="goToPaymentPage()">Confirm & Pay</button>
+        </div>
       </main> 
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
       <script src="../js/supabase.js"></script>
       <script src="../js/navbar.js"></script>
       <script src="../js/trackOrder/trackOrder.js"></script>
     </body>
-</html>
-
-      <section class="card">
-        <h2>Module 6: Payment &amp; Receipt Management</h2>
-
-        <!-- Record Payment Form -->
-        <div class="form-row">
-          <input type="text" id="payOrderId" placeholder="Order ID (e.g. ORD101)" />
-          <select id="payMethod">
-            <option value="">-- Payment Method --</option>
-            <option value="Card">Credit / Debit Card</option>
-            <option value="E-Wallet">E-Wallet (TnG / GrabPay)</option>
-            <option value="Cash">Cash at Counter</option>
-          </select>
-          <input type="text" id="payRef" placeholder="16-digit Card / Ref No." />
-          <button type="button" class="btn orange" onclick="recordPayment()">Pay Now</button>
-        </div>
-
-        <!-- Payment History Table -->
-        <table>
-          <thead>
-            <tr>
-              <th>Payment ID</th>
-              <th>Order ID</th>
-              <th>Method</th>
-              <th>Amount (RM)</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="paymentBody"></tbody>
-        </table>
-
-        <!-- Automated E-Receipt Box -->
-        <div id="receiptBox" class="receipt-box hidden">
-          <h3>Q-EATS Official E-Receipt</h3>
-          <div id="receiptContent"></div>
-          <div class="form-row" style="margin-top: 12px; margin-bottom: 0;">
-            <button type="button" class="btn blue" onclick="window.print()">Print / Save PDF</button>
-            <button type="button" class="btn red" onclick="closeReceipt()">Close</button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Your own separate JavaScript file -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabase.js"></script>
-    <script src="../js/navbar.js"></script>
-    <script src="../js/orderPayment/script.js"></script>
-  </body>
 </html>

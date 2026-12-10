@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/applyVouvher/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/applyVouvher/phone_style.css" media="(max-width: 768px)"/>
+  </head>
+    <body>
+      <header class="navbar">
+        <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn" onclick="window.location.href='../modules/cart.html'">
+            Cart (<span id="cart-count">0</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/profile.html" class="nav-link">Profile</a>
+        </nav>
+      </header>
+      <main class="apply-wrapper">
+        <section class="apply-card">
+          <h2 class="apply-title">Apply Promo Voucher</h2>
+
+          <div class="promo-input-row">
+            <input type="text" id="promoCodeInput" class="promo-input" placeholder="Enter promo code (e.g. QEATS10)" />
+            <button type="button" id="applyPromoBtn" class="apply-btn">Apply</button>
+          </div>
+
+          <div id="promoSuccessBanner" class="promo-banner" style="display: none;"></div>
+
+          <div class="price-summary">
+            <div class="price-row muted">
+              <span>Subtotal:</span>
+              <span id="subtotalText">RM 0.00</span>
+            </div>
+            <div class="price-row green">
+              <span>Promo Discount:</span>
+              <span id="discountText">- RM 0.00</span>
+            </div>
+            <div class="price-row final">
+              <span>Final Payable Total:</span>
+              <span id="finalTotalText">RM 0.00</span>
+            </div>
+          </div>
+
+          <div class="bottom-actions">
+            <button type="button" class="back-btn" onclick="window.location.href='../modules/promotions.html'">
+              &larr; Change Voucher
+            </button>
+            <button type="button" id="proceedBtn" class="proceed-btn">
+              Confirm &amp; Proceed
+            </button>
+          </div>
+        </section>
+      </main>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
+      <script src="../js/promotion/applyVoucher.js"></script>
+    </body>
+</html>

@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #F8FAFC;
+  font-family: Arial, sans-serif;
+  color: #0F172A;
+}
+
+.promo-container {
+  max-width: 1180px;
+  margin: 36px auto;
+  padding: 0 24px;
+}
+
+.promo-header {
+  margin-bottom: 22px;
+}
+
+.section-heading {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #0F172A;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #64748B;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 20px;
+}
+
+.voucher-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #FFFBEB;
+  border: 1.5px dashed #F59E0B;
+  border-radius: 12px;
+  padding: 22px 26px;
+  gap: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.voucher-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
+}
+
+.voucher-badge {
+  display: inline-block;
+  background-color: #F59E0B;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 10px;
+}
+
+.voucher-code-title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.voucher-desc {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.voucher-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #64748B;
+}
+
+.use-code-btn {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.use-code-btn:hover {
+  background-color: #1E293B;
+}
+
+.use-code-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 540px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .voucher-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .use-code-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

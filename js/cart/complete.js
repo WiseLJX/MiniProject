@@ -10,38 +10,22 @@ async function generateNextOrderID() {
     throw new Error('Failed to fetch last orderID: ' + error.message);
   }
 
+  let maxNum = 0;
+
   // if dont have order data just create a new one first
-  if (!data || data.length === 0) {
-    return 'ORD1001';
-  }
-
-  // Iterate through all orderIDs, extract the numeric portions, and identify the true maximum (this avoids the pitfall where "ORD9" > "ORD10" during string-based sorting)
-  let prefix = 'ORD'; // default start
-
-  data.forEach(row => {
-    if (!row.orderID) return;
-    // Match a prefix consisting of letters followed by a number—for example, "ORD1005" -> prefix "ORD", number 1005
-    const match = String(row.orderID).match(/^([A-Za-z_-]*)(\d+)$/);
-    if (match) {
-      const currentNum = parseInt(match[2], 10);
-      if (currentNum > maxNum) {
-        maxNum = currentNum;
-        prefix = match[1] || 'ORD';
+  if (data && data.length > 0) {
+    data.forEach(row => {
+      if (row.orderID && row.orderID.startsWith('ORD')) {
+        const numPart = parseInt(row.orderID.replace('ORD', ''), 10);
+        if (!isNaN(numPart) && numPart < 100000 && numPart > maxNum) {
+          maxNum = numPart;
+        }
       }
-    }
-  });
-
-  // If the existing data does not contain a matching purely numeric suffix, use a timestamp as a fallback.
-  if (maxNum === 0) {
-    return 'ORD' + Date.now();
+    });
   }
 
-  // Maintain the original zero-padding (e.g., "O005" becomes "O006" after incrementing by 1; "ORD1005" becomes "ORD1006" after incrementing by 1).
-  const sampleId = data.find(r => r.orderID && r.orderID.endsWith(String(maxNum)))?.orderID || '';
-  const numPartLength = sampleId.replace(prefix, '').length;
-  const nextNumStr = String(maxNum + 1).padStart(numPartLength, '0');
-
-  return `${prefix}${nextNumStr}`;
+  const nextNum = maxNum + 1;
+  return 'ORD' + String(nextNum).padStart(3, '0');
 }
 
 // 2. Main workflow when the "Complete" button is clicked
@@ -58,7 +42,7 @@ async function handleCompleteOrder() {
 
   try {
     // Detect the last orderID and generate a brand-new orderID.
-    const sharedOrderID = 'ORD' + Date.now();
+    const sharedOrderID = await generateNextOrderID();
     const currentUserID = localStorage.getItem('userID') || 'U001';
 
     const subTotal = cart.reduce(
@@ -108,6 +92,20 @@ async function handleCompleteOrder() {
       alert('Failed to save order items: ' + itemsError.message);
       return;
     }
+
+    const currentOrderData = {
+      orderID: sharedOrderID,
+      orderDateTime: now,
+      itemsSummary: cart.map(item => `${item.dishName || item.itemID} (x${item.qty})`).join(', '),
+      subtotalAmt: Number(subTotal.toFixed(2)),
+      orderStatus: 'Pending'
+    };
+
+    localStorage.setItem('qeats_active_order', JSON.stringify(currentOrderData));
+
+    const localHistory = JSON.parse(localStorage.getItem('qeats_order_history')) || [];
+    localHistory.unshift(currentOrderData);
+    localStorage.setItem('qeats_order_history', JSON.stringify(localHistory))
 
     // Save the newly generated orderID for subsequent order tracking, and clear the shopping cart.
     localStorage.setItem('qeats_last_order_id', sharedOrderID);

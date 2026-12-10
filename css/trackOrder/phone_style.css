@@ -152,3 +152,19 @@ body {
 .history-table th {
   background-color: #F8FAFC;
 }
+
+.payment {
+  padding: 20px;
+  margin-top: 30px;
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+}
+
+.payment:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+}

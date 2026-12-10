@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #F8FAFC;
+  font-family: Arial, sans-serif;
+  color: #0F172A;
+}
+
+.payment-wrapper {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.payment-card {
+  background-color: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.payment-title {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.amount-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+
+.amount-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1E293B;
+}
+
+.amount-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #047857;
+}
+
+.method-section {
+  margin-bottom: 24px;
+}
+
+.method-heading {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #1E293B;
+  cursor: pointer;
+}
+
+.radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0F172A;
+  cursor: pointer;
+}
+
+.pay-now-btn {
+  width: 100%;
+  background-color: #047857;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pay-now-btn:hover {
+  background-color: #065F46;
+}
+
+.pay-now-btn:disabled {
+  background-color: #94A3B8;
+  cursor: not-allowed;
+}

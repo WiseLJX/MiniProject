@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/payment/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/payment/phone_style.css" media="(max-width: 768px)" />
+  </head>
+    <body>
+      <header class="navbar">
+        <a href="../modules/home.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../modules/home.html" class="nav-link">Home</a>
+          <a href="../modules/browseMenu.html" class="nav-link">Browse Menu</a>
+          <a href="../modules/promotions.html" class="nav-link">Promotions</a>
+          <a href="../modules/topRate.html" class="nav-link">Top Rated</a>
+          <button type="button" class="cart-btn" id="open-cart-btn" onclick="window.location.href='../modules/cart.html'">
+            Cart (<span id="cart-count">0</span>)
+          </button>
+
+          <a href="../modules/trackOrder.html" class="nav-link">Track Order</a>
+          <a href="../modules/profile.html" class="nav-link">Profile</a>
+        </nav>
+      </header>
+      <main class="payment-wrapper">
+        <section class="payment-card">
+          <h2 class="payment-title">Secure Checkout &amp; Payment Gateway</h2>
+          <div class="amount-box">
+            <span class="amount-label">Total Payable Amount:</span>
+            <span class="amount-value" id="payableAmount">RM 0.00</span>
+          </div>
+          <div class="method-section">
+            <p class="method-heading">Select Payment Method</p>
+
+            <label class="radio-option">
+              <input type="radio" name="paymentMethod" value="Touch 'n Go / GrabPay E-Wallet" checked />
+              <span>Touch 'n Go / GrabPay E-Wallet</span>
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="paymentMethod" value="FPX Online Banking (Maybank, CIMB)" />
+              <span>FPX Online Banking (Maybank, CIMB)</span>
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+              <span>Credit / Debit Card</span>
+            </label>
+          </div>
+          <button type="button" id="payNowBtn" class="pay-now-btn">
+            Pay Now (<span id="btnAmount">RM 0.00</span>)
+          </button>     
+        </section>
+      </main>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
+      <script src="../js/payment/payment.js"></script>
+    </body>
+</html>

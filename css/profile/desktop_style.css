@@ -119,6 +119,12 @@ body{
   border-radius: 7px;
 }
 
+.btn-row {
+  width: 97%;
+  display: flex;
+  justify-content: space-between;
+}
+
 .save-button {
   
   margin: 0;
@@ -136,6 +142,25 @@ body{
 
 
 .save-button:hover {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+.logout-button {
+  margin: 0;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #1D4ED8;
+  border: none;
+  color: #FFFFFF;
+  border-radius: 7px;
+  width: 160px;
+  font-weight: bold;
+  font-size:1.0em;
+  transition: background-color 0.3s;
+}
+
+.logout-button:hover {
   background-color: #FFFFFF;
   color: #0F172A;
 }

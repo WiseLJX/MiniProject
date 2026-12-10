@@ -52,9 +52,16 @@ async function editProfile(data) {
       <h2 class="phone">Phone Number</h2>
       <input class="edit-phone" type="tel" id="edit-phone" name="phone" value="${data.phoneNo}" required>
       <br />
-      <button type="submit" class="save-button">Save Changes</button>
+      <div class="btn-row">
+        <button type="submit" class="save-button">Save Changes</button>
+        <button type="button" class="logout-button">Log Out</button>
+      </div>   
       <h2 class="danger-zone">Danger Zone</h2>
       <button type="button" class="deactivate-button">Deactivate Account</button>
     </form>
   `;
+}
+
+async function logout(){
+  window.location.href = '../modules/login.html';
 }

@@ -21,17 +21,15 @@ const STATUS_CONFIG = {
   }
 };
 
-let currentTrackedOrderID = null;
+let currentChannel = null;
 
 function updateTrackerUI(order) {
   if (!order) return;
 
-  console.log('Currently tracked order data:', order);
-
   const displayOrderEl = document.getElementById('displayOrderID');
   if (displayOrderEl) displayOrderEl.textContent = order.orderID;
 
-  const rawDate = order.orderDate || order.created_at || order.orderTime || order.date;
+  const rawDate = order.orderDate || order.created_at || order.orderDateTime;
   const subInfoEl = document.getElementById('orderSubInfo') || document.querySelector('.order-sub');
 
   if (subInfoEl) {
@@ -138,31 +136,21 @@ async function loadOrderHistory() {
   const tbody = document.getElementById('orderBody');
   if (!tbody) return;
 
-  const currentUserID = localStorage.getItem('userID');
-  let query = supabaseClient.from('ORDERS').select('*').order('orderDate', { ascending: false });
-  if (currentUserID) {
-    query = query.eq('userID', currentUserID);
+  const historyList = JSON.parse(localStorage.getItem('qeats_order_history')) || [];
+
+  if (historyList.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748B;">No active orders yet.</td></tr>`;
+    return;
   }
 
-  const { data: orders, error } = await query;
-  if (error || !orders) return;
-
-  // Also, query the ORDER_ITEMS table to calculate the number of items for each order.
-  const { data: allItems } = await supabaseClient.from('ORDER_ITEMS').select('*');
-  const itemSummaryMap = {};
-  (allItems || []).forEach(item => {
-    if (!itemSummaryMap[item.orderID]) itemSummaryMap[item.orderID] = [];
-    itemSummaryMap[item.orderID].push(`${item.itemID} (x${item.quantity})`);
-  });
-
-  tbody.innerHTML = orders.map(order => `
+  tbody.innerHTML = historyList.map(order => `
     <tr>
       <td><strong>${order.orderID}</strong></td>
-      <td>${(itemSummaryMap[order.orderID] || []).join(', ') || '-'}</td>
-      <td>RM ${Number(order.totalAmount || 0).toFixed(2)}</td>
-      <td>${order.orderStatus}</td>
+      <td>${order.itemsSummary || '-'}</td>
+      <td>RM ${Number(order.subtotalAmt || order.totalAmount || 0).toFixed(2)}</td>
+      <td>${order.orderStatus || 'Pending'}</td>
       <td>
-        <button type="button" onclick="switchTrackedOrder('${order.orderID}')" style="padding:5px 12px; cursor:pointer;">
+        <button type="button" onclick="switchTrackedOrder('${order.orderID}')" style="padding:5px 12px; cursor:pointer; border-radius:4px; border:1px solid #CBD5E1; background:#F8FAFC;">
           Track
         </button>
       </td>
@@ -170,13 +158,91 @@ async function loadOrderHistory() {
   `).join('');
 }
 
-async function switchTrackedOrder(orderID) {
-  localStorage.setItem('qeats_last_order_id', orderID);
-  const { data } = await supabaseClient.from('ORDERS').select('*').eq('orderID', orderID).single();
-  if (data) {
-    updateTrackerUI(data);
-    subscribeToOrder(data.orderID);
+function subscribeToOrder(orderID) {
+  if (currentChannel) {
+    supabaseClient.removeChannel(currentChannel);
   }
+
+  currentChannel = supabaseClient
+    .channel(`orders-status-${orderID}`)
+    .on(
+      'postgres_changes',
+      {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'ORDERS',
+        filter: `orderID=eq.${orderID}`
+      },
+      (payload) => {
+        const newStatus = payload.new.orderStatus;
+
+        const activeOrder = JSON.parse(localStorage.getItem('qeats_active_order'));
+        if (activeOrder && activeOrder.orderID === orderID) {
+          activeOrder.orderStatus = newStatus;
+          localStorage.setItem('qeats_active_order', JSON.stringify(activeOrder));
+          updateTrackerUI(activeOrder);
+        }
+
+        const historyList = JSON.parse(localStorage.getItem('qeats_order_history')) || [];
+        const target = historyList.find(o => o.orderID === orderID);
+        if (target) {
+          target.orderStatus = newStatus;
+          localStorage.setItem('qeats_order_history', JSON.stringify(historyList));
+          loadOrderHistory();
+        }
+      }
+    )
+    .subscribe();
+}
+
+async function initTrackOrder() {
+  loadOrderHistory();
+
+  let activeOrder = JSON.parse(localStorage.getItem('qeats_active_order'));
+  const savedOrderID = localStorage.getItem('qeats_last_order_id');
+
+  if (activeOrder) {
+    updateTrackerUI(activeOrder);
+  }
+
+  const targetID = activeOrder?.orderID || savedOrderID;
+  if (!targetID) return;
+
+  const { data, error } = await supabaseClient
+    .from('ORDERS')
+    .select('*')
+    .eq('orderID', targetID)
+    .single();
+
+  if (!error && data) {
+    activeOrder = { ...(activeOrder || {}), ...data };
+    localStorage.setItem('qeats_active_order', JSON.stringify(activeOrder));
+    updateTrackerUI(activeOrder);
+    subscribeToOrder(activeOrder.orderID);
+  }
+}
+
+async function switchTrackedOrder(orderID) {
+  const historyList = JSON.parse(localStorage.getItem('qeats_order_history')) || [];
+  const selected = historyList.find(o => o.orderID === orderID);
+  if (selected) {
+    localStorage.setItem('qeats_active_order', JSON.stringify(selected));
+    updateTrackerUI(selected);
+    subscribeToOrder(selected.orderID);
+  }
+}
+
+function goToPaymentPage() {
+  const activeOrder = JSON.parse(localStorage.getItem('qeats_active_order'));
+  const orderID = activeOrder ? activeOrder.orderID : (localStorage.getItem('qeats_last_order_id') || '');
+
+  if (!orderID) {
+    alert('No active order found to pay.');
+    return;
+  }
+
+  localStorage.setItem('qeats_payment_order_id', orderID);
+  window.location.href = `../../modules/payment.html?orderID=${orderID}`;
 }
 
 document.addEventListener('DOMContentLoaded', initTrackOrder);

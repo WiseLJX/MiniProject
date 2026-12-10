@@ -8,6 +8,7 @@
     <!--link css into the main file-->
     <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
     <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/promotions/desktop_style.css" media="(min-width: 769px)" />
   </head>
     <body>
       <header class="navbar">
@@ -26,8 +27,17 @@
           <a href="../modules/profile.html" class="nav-link">Profile</a>
         </nav>
       </header>
+      <main class="promo-container">
+        <div class="promo-header">
+          <h2 class="section-heading">Active Promo Vouchers &amp; Deals</h2>
+          <p class="section-sub">Click "Use Code" on any voucher below to apply it to your current order.</p>
+        </div>
+        <div id="promoGrid" class="promo-grid"></div>
+      </main>
+
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
       <script src="../js/supabase.js"></script>
       <script src="../js/navbar.js"></script>
+      <script src="../js/promotion/promotion.js"></script>
     </body>
 </html>
