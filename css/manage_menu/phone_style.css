@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  min-height: 100vh;
+}
+
+.inventory-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 12px;
+}
+
+.inventory-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.add-dish-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #059669;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-dish-btn:active {
+  background-color: #047857;
+  transform: translateY(1px);
+}
+
+.table-card {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.inventory-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.inventory-table thead {
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.inventory-table th {
+  padding: 11px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  padding: 12px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #1E293B;
+  vertical-align: middle;
+}
+
+.inventory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.item-id-cell {
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.stock-available {
+  font-weight: 700;
+  color: #16A34A;
+  white-space: nowrap;
+}
+
+.stock-unavailable {
+  font-weight: 700;
+  color: #DC2626;
+  white-space: nowrap;
+}
+
+.action-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.btn-edit {
+  color: #2563EB;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.btn-edit:active {
+  text-decoration: underline;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: #DC2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.btn-delete:active {
+  text-decoration: underline;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 13.5px;
+  color: #64748B;
+}

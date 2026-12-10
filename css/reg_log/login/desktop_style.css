@@ -77,40 +77,52 @@ body {
   border-radius: 4px;
 }
 
-.input-checkbox {
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin: 12px 0;
   margin-top: 10px;
-  margin-left: 20px;
-  margin-bottom: 10px;
-  accent-color: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.input-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  accent-color: #2563EB;
   cursor: pointer;
-  position: relative;
 }
 
 .checkbox {
   margin: 0;
   padding: 0;
-  text-align: left;
   font-weight: bold;
-  font-size: 1em;
+  font-size: 14px;
   color: #000000;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .forgot-password {
-  margin: 0;
+  margin-left: auto;
   padding: 0;
-  margin-left: 210px;
   font-weight: bold;
   font-size: 14px;
-  color:#2563EB;
+  color: #2563EB;
   text-decoration: none;
-  margin-right: 20px;
+  white-space: nowrap;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
 }
 
 .login-button {
   width: 90%;
   padding: 10px;
   margin-left: 20px;
-  margin-top: 10px;
   margin-bottom: 10px;
   background-color: #000000;
   color: #FFFFFF;

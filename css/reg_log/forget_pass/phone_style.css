@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #F8FAFC;
+  color: #1E293B;
+  min-height: 100vh;
+}
+
+.logDetail {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 12px;
+}
+
+.logCard {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 24px 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0F172A;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.email,
+.password {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.input-email,
+.input-password {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 15px;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-email:focus,
+.input-password:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Validation error states */
+.input-email.email-not-found,
+.input-password.password-wrong {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.error-text {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #DC2626;
+  margin-top: 5px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: #2563EB;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.login-button:active {
+  background-color: #1D4ED8;
+}
+
+.login-button:disabled {
+  background-color: #93C5FD;
+  cursor: not-allowed;
+}
+
+.reg-link {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563EB;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.reg-link:active {
+  text-decoration: underline;
+}

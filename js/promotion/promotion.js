@@ -83,7 +83,7 @@ function handleUseCode(index) {
   if (!selectedPromo) return;
 
   localStorage.setItem('qeats_selected_voucher', JSON.stringify(selectedPromo));
-  window.location.href = '../modules/applyPromo.html';
+  window.location.href = '../modules/applyVouvher.html';
 }
 
 document.addEventListener('DOMContentLoaded', loadPromotions);

@@ -8,16 +8,102 @@
     <!--link css into the main file-->
     <link rel="stylesheet" href="../../css/navBar/desktop_style.css" media="(min-width: 769px)" />
     <link rel="stylesheet" href="../../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../../css/edit_promotion/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../../css/edit_promotion/phone_style.css" media="(max-width: 768px)" />
   </head>
     <body>
       <header class="navbar">
         <a href="../admin/edit_menu.html" class="brand-title">Q-EATS Portal</a>
 
         <nav class="navbar-links">
+          <a href="../admin/manage_menu.html" class="nav-link">Manage Menu</a>
           <a href="../admin/edit_menu.html" class="nav-link">Edit Menu</a>
           <a href="../admin/edit_promotion.html" class="nav-link active">Edit Promotion</a>
+          <button type="button" class="cart-btn" id="open-cart-btn" onclick="window.location.href='../login.html'">Logout</button>
         </nav>
       </header>
-      
+      <main class="promo-container">
+        <form class="promo-card" id="edit-promotion-form">
+          <div class="card-header">
+            <h2 class="portal-title">Manage Promotional Vouchers</h2>
+            <p class="portal-subtitle">
+              Create a new voucher or enter an existing Promo Code to update its discount, minimum spend, or validity dates.
+            </p>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="promoCode">Promo Code<span class="required">*</span></label>
+              <input
+                type="text"
+                id="promoCode"
+                name="promoCode"
+                class="code-input"
+                placeholder="e.g. QEATS10"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="discountRate">Discount Rate (%)<span class="required">*</span></label>
+              <input
+                type="number"
+                step="0.01"
+                min="0.01"
+                max="100"
+                id="discountRate"
+                name="discountRate"
+                placeholder="e.g. 10.00"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row single-col">
+            <div class="form-group">
+              <label for="minSpend">Minimum Spend (RM)<span class="required">*</span></label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                id="minSpend"
+                name="minSpend"
+                placeholder="e.g. 20.00"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="startDate">Start Date</label>
+              <input
+                type="date"
+                id="startDate"
+                name="startDate"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="expiryDate">Expiry Date</label>
+              <input
+                type="date"
+                id="expiryDate"
+                name="expiryDate"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="save-button" id="save-promo-btn">
+              Save Promo Code
+            </button>
+          </div>
+        </form>
+      </main>
+
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../../js/supabase.js"></script>
+      <script src="../../js/admin/edit_promotions.js"></script>
     </body>
 </html>

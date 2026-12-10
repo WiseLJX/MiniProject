@@ -1,84 +1,219 @@
-async function loadKitchenOrders() {
-  const container = document.getElementById('kitchenOrdersList');
-  if (!container) return;
+let allOrders = [];
+let allOrderItems = [];
+let allMenuItems = [];
+let activeFilter = 'ALL';
 
-  // 1. 从 ORDERS 获取所有订单及 orderStatus
-  const { data: orders, error } = await supabaseClient
-    .from('ORDERS')
-    .select('*')
-    .order('orderDate', { ascending: false });
+const STATUS_STAGES = ['Pending', 'Preparing', 'Ready', 'Completed'];
 
-  if (error) {
-    container.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+// Format timestamp or plain time string cleanly
+function formatOrderTime(rawTime) {
+  if (!rawTime) return '-';
+  const str = String(rawTime).trim();
+  const d = new Date(str);
+  if (!isNaN(d.getTime()) && str.includes('-')) {
+    return d.toLocaleString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+  return str;
+}
+
+// Get CSS badge class matching the current orderStatus
+function getStatusBadgeClass(status) {
+  const s = String(status || '').trim().toLowerCase();
+  if (s === 'pending') return 'status-pending';
+  if (s === 'preparing') return 'status-preparing';
+  if (s === 'ready') return 'status-ready';
+  if (s === 'completed' || s === 'complete') return 'status-completed';
+  return 'status-pending';
+}
+
+// Resolve food name from ORDER_ITEMS or linked MENU table
+function resolveItemName(item) {
+  if (item.itemName) return item.itemName;
+  if (item.foodName) return item.foodName;
+  if (item.menuName) return item.menuName;
+  if (item.name) return item.name;
+
+  const refID = item.itemID || item.menuID || item.foodID;
+  if (refID && allMenuItems.length > 0) {
+    const matchedMenu = allMenuItems.find(
+      m => (m.itemID || m.menuID || m.foodID || m.id) === refID
+    );
+    if (matchedMenu) {
+      return (
+        matchedMenu.itemName ||
+        matchedMenu.foodName ||
+        matchedMenu.menuName ||
+        matchedMenu.name ||
+        refID
+      );
+    }
+    return refID;
+  }
+
+  return 'Item';
+}
+
+// Fetch ORDERS, ORDER_ITEMS, and MENU from Supabase
+async function fetchKitchenOrders() {
+  const grid = document.getElementById('ordersGrid');
+  if (!grid) return;
+
+  grid.innerHTML = `<p style="color:#64748B;">Loading orders from kitchen queue...</p>`;
+
+  const [ordersRes, itemsRes, menuRes] = await Promise.all([
+    supabaseClient.from('ORDERS').select('*'),
+    supabaseClient.from('ORDER_ITEMS').select('*'),
+    supabaseClient.from('MENU_ITEMS').select('*')
+  ]);
+
+  if (ordersRes.error) {
+    console.error('Failed to fetch ORDERS:', ordersRes.error);
+    grid.innerHTML = `<p style="color:#DC2626;">Error loading orders: ${ordersRes.error.message}</p>`;
     return;
   }
 
-  // 2. 从 ORDER_ITEMS 获取每单的菜品明细供厨师查看
-  const { data: allItems } = await supabaseClient
-    .from('ORDER_ITEMS')
-    .select('*');
+  allOrders = (ordersRes.data || []).sort((a, b) =>
+    String(b.orderID || '').localeCompare(String(a.orderID || ''))
+  );
+  allOrderItems = itemsRes.data || [];
+  allMenuItems = menuRes.data || [];
 
-  const itemsByOrder = {};
-  (allItems || []).forEach(item => {
-    if (!itemsByOrder[item.orderID]) itemsByOrder[item.orderID] = [];
-    itemsByOrder[item.orderID].push(item);
+  // Log sample rows in console to verify exact column names if needed
+  console.log('Sample ORDER:', allOrders[0]);
+  console.log('Sample ORDER_ITEM:', allOrderItems[0]);
+  console.log('Sample MENU:', allMenuItems[0]);
+
+  renderOrdersGrid();
+}
+
+// Render order cards based on selected status filter
+function renderOrdersGrid() {
+  const grid = document.getElementById('ordersGrid');
+  if (!grid) return;
+
+  const filtered = allOrders.filter(order => {
+    if (activeFilter === 'ALL') return true;
+    const current = String(order.orderStatus || 'Pending').trim().toLowerCase();
+    const target = activeFilter.toLowerCase();
+    if (target === 'completed') {
+      return current === 'completed' || current === 'complete';
+    }
+    return current === target;
   });
 
-  const stages = ['Pending', 'Preparing', 'Ready', 'Completed'];
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="color:#64748B;">No orders found under "${activeFilter}".</p>`;
+    return;
+  }
 
-  container.innerHTML = (orders || []).map(order => {
-    const items = itemsByOrder[order.orderID] || [];
-    const itemsHtml = items.map(i =>
-      `<li>Item: <strong>${i.itemID}</strong> × ${i.quantity} (Remark: ${i.specialRemark || '-'})</li>`
-    ).join('');
+  grid.innerHTML = filtered.map(order => {
+    const orderID = order.orderID;
+    const currentStatus = order.orderStatus || 'Pending';
+    const badgeClass = getStatusBadgeClass(currentStatus);
+    const amount = Number(order.subtotalAmt ?? order.totalAmount ?? 0).toFixed(2);
 
-    const buttonsHtml = stages.map(stage => `
-      <button 
-        class="stage-btn ${order.orderStatus === stage ? 'current' : ''}" 
-        onclick="updateOrderStage('${order.orderID}', '${stage}')">
-        ${stage}
-      </button>
-    `).join('');
+    const rawOrderTime =
+      order.orderDate ||
+      order.orderTime ||
+      order.orderDateTime ||
+      order.dateTime ||
+      order.created_at;
+    const orderTime = formatOrderTime(rawOrderTime);
+
+    const items = allOrderItems.filter(item => item.orderID === orderID);
+    const itemsHtml = items.length > 0
+      ? `<ul>${items.map(i => `<li>${resolveItemName(i)} &times; ${i.quantity || i.qty || 1}</li>`).join('')}</ul>`
+      : `<span style="color:#64748B;">No item details listed</span>`;
+
+    const buttonsHtml = STATUS_STAGES.map(stage => {
+      const isCurrent =
+        currentStatus.trim().toLowerCase() === stage.toLowerCase() ||
+        (stage === 'Completed' && currentStatus.trim().toLowerCase() === 'complete');
+
+      return `
+        <button
+          type="button"
+          class="stage-btn ${isCurrent ? 'current' : ''}"
+          ${isCurrent ? 'disabled' : ''}
+          onclick="updateOrderStatus('${orderID}', '${stage}')"
+        >
+          ${isCurrent ? `✓ ${stage}` : stage}
+        </button>
+      `;
+    }).join('');
 
     return `
       <div class="order-card">
-        <div class="order-top">
-          <div>
-            <strong>Order #${order.orderID}</strong>
-            <span style="color:#64748B; margin-left:10px;">Customer: ${order.userID}</span>
+        <div>
+          <div class="card-top">
+            <span class="order-id">Order #${orderID}</span>
+            <span class="status-pill ${badgeClass}">${currentStatus}</span>
           </div>
-          <span>Status: <strong>${order.orderStatus}</strong></span>
+
+          <div class="order-meta" style="margin-top: 12px;">
+            <div><strong>Customer:</strong> ${order.userID || 'Guest'}</div>
+            <div><strong>Time:</strong> ${orderTime}</div>
+            <div><strong>Total:</strong> RM ${amount}</div>
+          </div>
+
+          <div class="order-items-box" style="margin-top: 12px;">
+            <strong>Order Items:</strong>
+            ${itemsHtml}
+          </div>
         </div>
-        <ul class="items-list">${itemsHtml || '<li>No items</li>'}</ul>
-        <div class="stage-buttons">${buttonsHtml}</div>
+
+        <div class="status-actions">
+          ${buttonsHtml}
+        </div>
       </div>
     `;
   }).join('');
 }
 
-// 厨房点击按钮，直接更新 ORDERS 表的 orderStatus
-async function updateOrderStage(orderID, newStage) {
+// Update orderStatus in Supabase ORDERS table
+async function updateOrderStatus(orderID, newStatus) {
   const { error } = await supabaseClient
     .from('ORDERS')
-    .update({ orderStatus: newStage })
+    .update({ orderStatus: newStatus })
     .eq('orderID', orderID);
 
   if (error) {
-    alert('Failed to update orderStatus: ' + error.message);
+    console.error('Failed to update orderStatus:', error);
+    alert(`Failed to update status for #${orderID}: ${error.message}`);
     return;
   }
 
-  loadKitchenOrders();
+  const target = allOrders.find(o => o.orderID === orderID);
+  if (target) {
+    target.orderStatus = newStatus;
+  }
+
+  renderOrdersGrid();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadKitchenOrders();
+  fetchKitchenOrders();
 
-  // 厨房端也实时监听 ORDERS 表，有新单进来自动刷新列表
-  supabaseClient
-    .channel('kitchen-orders-watch')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'ORDERS' }, () => {
-      loadKitchenOrders();
-    })
-    .subscribe();
+  // Refresh button handler
+  const refreshBtn = document.getElementById('refreshBtn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', fetchKitchenOrders);
+  }
+
+  // Filter tab click handlers
+  const filterButtons = document.querySelectorAll('#filterTabs .filter-btn');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter') || 'ALL';
+      renderOrdersGrid();
+    });
+  });
 });

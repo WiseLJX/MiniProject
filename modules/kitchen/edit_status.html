@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats Kitchen</title>
+    <link rel="icon" href="../../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../../css/navBar/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../../css/edit_status/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../../css/edit_status/phone_style.css" media="(max-width: 768px)" />
+  </head>
+    <body>
+      <header class="navbar">
+        <a href="../admin/edit_status.html" class="brand-title">Q-EATS Portal</a>
+
+        <nav class="navbar-links">
+          <a href="../admin/edit_status.html" class="nav-link active">Edit Food Status</a>
+          <button type="button" class="cart-btn" id="open-cart-btn"onclick="window.location.href='../login.html'">Logout</button>
+        </nav>
+      </header>
+      <main class="kitchen-detail">
+        <div class="header-row">
+          <div>
+            <h1 class="page-title">Live Order Status Management</h1>
+            <p class="page-subtitle">Update customer order progress from Pending to Completed in real time.</p>
+          </div>
+          <div class="filter-tabs" id="filterTabs">
+            <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+            <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+            <button type="button" class="filter-btn" data-filter="Preparing">Preparing</button>
+            <button type="button" class="filter-btn" data-filter="Ready">Ready</button>
+            <button type="button" class="filter-btn" data-filter="Completed">Completed</button>
+          </div>
+        </div>
+        <div id="ordersGrid" class="orders-grid"></div>
+      </main>
+
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../../js/supabase.js"></script>
+      <script src="../../js/kitchen/kitchen.js"></script>
+    </body>
+</html>

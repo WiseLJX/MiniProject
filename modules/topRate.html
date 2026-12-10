@@ -8,6 +8,8 @@
     <!--link css into the main file-->
     <link rel="stylesheet" href="../css/navBar/desktop_style.css" media="(min-width: 769px)" />
     <link rel="stylesheet" href="../css/navBar/phone_style.css" media="(max-width: 768px)" />
+    <link rel="stylesheet" href="../css/topRate/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/topRate/phone_style.css" media="(max-width: 768px)" />
   </head>
     <body>
       <header class="navbar">
@@ -26,9 +28,28 @@
           <a href="../modules/profile.html" class="nav-link">Profile</a>
         </nav>
       </header>
-      <main class="ratingDetails"></main>
+      <main class="reviews-container">
+        <section class="summary-banner">
+          <div class="summary-left">
+            <h1 class="dish-review-title" id="dishReviewTitle">All Menu Reviews</h1>
+            <p class="avg-rating-text">Calculated Average Rating: <span id="avgRatingValue">0.00</span> / 5.00<span class="star-icon">&#9733;</span></p>
+          </div>
+          <div class="summary-right">
+            <select id="sortReviewsSelect" class="sort-dropdown" aria-label="Sort reviews">
+              <option value="highest" selected>Sort by: Top Rated (Highest)</option>
+              <option value="lowest">Sort by: Lowest Rated</option>
+              <option value="newest">Sort by: Most Recent</option>
+            </select>
+          </div>
+        </section>
+        <section class="reviews-list" id="reviewsListContainer">
+          <div class="review-card empty-card">Loading reviews...</div>
+        </section>
+      </main>
+
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
       <script src="../js/supabase.js"></script>
       <script src="../js/navbar.js"></script>
+      <script src="../js/topRated/viewRated.js"></script>
     </body>
 </html>

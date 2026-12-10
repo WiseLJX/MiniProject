@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/review_order/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/review_order/phone_style.css" media="(max-width: 768px)" />
+  </head>
+    <body>
+      <main class="review-wrapper">
+        <div class="mandatory-notice" id="reviewProgressText">
+          Mandatory Order Review: Please rate all dishes before returning Home
+        </div>
+        <form class="review-card" id="mandatory-review-form">
+          <div class="dish-summary-box">
+            <div class="dish-thumb" id="dishThumbBox">Dish</div>
+            <div class="dish-meta">
+              <h2 class="dish-name" id="reviewDishName">Loading dish...</h2>
+              <p class="order-subtext" id="reviewOrderMeta">Ordered on - &bull; Order #-</p>
+            </div>
+          </div>
+          <div class="form-section">
+            <label class="section-label">Star Rating Score (1 to 5 Stars)</label>
+            <div class="star-selector-row">
+              <div class="stars-group" id="starButtons">
+                <button type="button" class="star-btn active" data-score="1">&#9733;</button>
+                <button type="button" class="star-btn active" data-score="2">&#9733;</button>
+                <button type="button" class="star-btn active" data-score="3">&#9733;</button>
+                <button type="button" class="star-btn active" data-score="4">&#9733;</button>
+                <button type="button" class="star-btn active" data-score="5">&#9733;</button>
+              </div>
+              <span class="score-display" id="scoreText">(5 / 5)</span>
+            </div>
+          </div>
+          <div class="form-section">
+            <label class="section-label" for="reviewComment">Review Comment</label>
+            <textarea
+              id="reviewComment"
+              rows="4"
+              placeholder="Share your feedback on this dish..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-review-btn" id="submitReviewBtn">Submit Review</button>
+        </form>
+      </main>
+
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
+      <script src="../js/topRated/review_order.js"></script>
+    </body>
+</html>

@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #F8FAFC;
+  color: #1E293B;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px 12px;
+}
+
+.review-wrapper {
+  width: 100%;
+}
+
+.mandatory-notice {
+  background-color: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E40AF;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.review-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.dish-summary-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 18px;
+  background-color: #FFFFFF;
+}
+
+.dish-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #E2E8F0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.dish-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dish-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.order-subtext {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.form-section {
+  margin-bottom: 16px;
+}
+
+.section-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.star-selector-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stars-group {
+  display: flex;
+  gap: 6px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  padding: 2px;
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: transform 0.1s ease, color 0.15s ease;
+}
+
+.star-btn.active {
+  color: #F59E0B;
+}
+
+.star-btn:active {
+  transform: scale(1.15);
+}
+
+.score-display {
+  font-size: 17px;
+  font-weight: 800;
+  color: #D97706;
+}
+
+textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 8px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+  border-color: #1D4ED8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.submit-review-btn {
+  width: 100%;
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submit-review-btn:active {
+  background-color: #1E40AF;
+}
+
+.submit-review-btn:disabled {
+  background-color: #93C5FD;
+  cursor: not-allowed;
+}

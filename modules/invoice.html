@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEats</title>
+    <link rel="icon" href="../modules/logo.png" type="modules/png">
+    <!--link css into the main file-->
+    <link rel="stylesheet" href="../css/invoice/desktop_style.css" media="(min-width: 769px)" />
+    <link rel="stylesheet" href="../css/invoice/phone_style.css" media="(max-width: 768px)" />
+  </head>
+    <body>
+      <main class="invoice-wrapper">
+        <section class="invoice-card" id="invoice-card">
+          <!-- Header -->
+          <header class="invoice-header">
+            <h1 class="system-title">Q-EATS FOOD ORDERING SYSTEM</h1>
+            <p class="invoice-subtitle">
+              Official Tax Invoice &bull; Receipt Ref: <span id="receiptRefNo">Loading...</span>
+            </p>
+          </header>
+
+          <hr class="divider" />
+
+          <!-- Order & Payment Metadata -->
+          <div class="meta-grid">
+            <div class="meta-left">
+              <p><span class="meta-label">Order ID:</span> <span id="orderID">-</span></p>
+              <p><span class="meta-label">Customer:</span> <span id="customerName">-</span></p>
+            </div>
+            <div class="meta-right">
+              <p><span class="meta-label">Date:</span> <span id="paymentDate">-</span></p>
+              <p><span class="meta-label">Method:</span> <span id="paymentMethod">-</span></p>
+            </div>
+          </div>
+
+          <!-- Order Items Table -->
+          <div class="table-container">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th class="col-desc">Item Description</th>
+                  <th class="col-qty">Qty</th>
+                  <th class="col-price">Price</th>
+                  <th class="col-total">Total</th>
+                </tr>
+              </thead>
+              <tbody id="invoice-items-body">
+                <tr>
+                  <td colspan="4" class="loading-row">Loading order items...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Totals & Promo Discount -->
+          <div class="totals-section">
+            <p class="subtotal-line">
+              Subtotal: <span id="subtotalAmt">RM 0.00</span>
+            </p>
+            <p class="discount-line" id="discountRow" style="display: none;">
+              Promo Discount (<span id="appliedPromoCode">PROMO</span>): - <span id="discountAmt">RM 0.00</span>
+            </p>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="grand-total-section">
+            <p class="paid-total">
+              Paid Total: <span id="paidTotalAmt">RM 0.00</span>
+            </p>
+          </div>
+        </section>
+
+        <div class="invoice-actions no-print">
+          <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+          <a href="../modules/home.html" class="btn-primary">Back to Home</a>
+        </div>
+      </main>
+
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="../js/supabase.js"></script>
+      <script src="../js/navbar.js"></script>
+      <script src="../js/payment/invoice.js"></script>
+    </body>
+</html>
